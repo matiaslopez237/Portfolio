@@ -1,7 +1,7 @@
 # HU-18: Reels "algo que se cae" (cámara de seguridad + texto)
 
 **Historia:** Como dueño del estudio, quiero reels cortos que arranquen con un video de algo a punto de caerse, como de cámara de seguridad, y después un mensaje en texto, para frenar el scroll de gente que no me conoce y que me escriban por WhatsApp.
-**Estado de la spec:** Aprobada (Matias, 2026-11-27)
+**Estado de la spec:** Aprobada (Matias, 2026-11-27) · en pausa
 
 ## Contexto
 - El R4 tuvo 79 % de gente que lo pasó de largo (lo normal es 57 %) y lo miraron 4,2 s en promedio (Buzzfy, 2026-11-26).
@@ -60,3 +60,4 @@ Un armador de reels de este formato y dos primeros reels para comparar:
 - 2026-11-27: creada a partir de reels de otros estudios web que vio Matias (huevo rodando, cámara de seguridad, texto al caer).
 - 2026-11-27: aprobada por Matias. Los 3 clips de Pexels propuestos (tostada, frasco, huevos de Pascua) no le gustan: "demasiado armados". Se busca algo que se vea natural, con suspenso.
 - 2026-11-27: Matias precisa la idea: no hace falta una caída, sino tensión de que algo se va a caer (alguien en una escalera que se tambalea y se salva). Los clips de Pexels no le gustan; se generan con IA con créditos gratis (RN-18.1, RN-18.8). Open Higgsfield descartado por ahora: la app es gratis pero cada video se paga con una clave de la plataforma.
+- 2026-11-27: **en pausa**. Las webs de video con IA no dejaron generar gratis. Se retoma si aparece un clip (grabado por Matias o generado). Mientras, el gancho fuerte se prueba con la HU-19 ("¿Sabías que…?").
