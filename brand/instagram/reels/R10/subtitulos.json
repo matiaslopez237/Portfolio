@@ -1,0 +1,46 @@
+{
+ "total": 9.98,
+ "voz": 0.3,
+ "cierre": 6.609999999999999,
+ "primeraLinea": {
+  "ini": 0.3,
+  "fin": 2.041
+ },
+ "sabias": {
+  "preguntaCuadro0": 1,
+  "movimiento": true,
+  "datoDesde": 2.31
+ },
+ "chunks": [
+  {
+   "ini": 0,
+   "fin": 2.121,
+   "palabras": 7,
+   "texto": "¿Sabías que Kodak inventó la cámara digital?"
+  },
+  {
+   "ini": 2.121,
+   "fin": 4.75,
+   "palabras": 10,
+   "texto": "Fue en 1975. Y en 2012 se declaró en quiebra."
+  },
+  {
+   "ini": 4.75,
+   "fin": 6.425,
+   "palabras": 10,
+   "texto": "Tenían el futuro en la mano y no lo usaron."
+  },
+  {
+   "ini": 6.425,
+   "fin": 7.926,
+   "palabras": 7,
+   "texto": "Que a tu negocio no le pase."
+  },
+  {
+   "ini": 7.926,
+   "fin": 9.780000000000001,
+   "palabras": 8,
+   "texto": "En Hefesto Webs forjamos tu página a medida."
+  }
+ ]
+}

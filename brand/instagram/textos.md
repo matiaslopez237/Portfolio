@@ -433,3 +433,49 @@ En Hefesto Webs forjamos tu página a medida. Escribime por WhatsApp al 260 466-
 
 #paginaweb #emprendedores #negocioslocales #consejos
 ```
+
+## Reels "¿Sabías que…?" (HU-19)
+
+Cada texto lleva la palabra clave al principio y la línea "Fuente:" del dato (RN-19.6). Los datos y sus fuentes están en `datos/datos.md`.
+
+## Reel R9 · ¿Sabías que? Te juzgan por tu página
+
+```texto
+Página web: casi la mitad de la gente juzga si una empresa es confiable por cómo se ve su página.
+
+Lo midió la Universidad de Stanford: el 46 % de las personas que evaluaron sitios lo dijo. Tu página es tu cara en internet.
+
+Que no te juzguen mal. En Hefesto Webs forjamos tu página a medida. Escribime por WhatsApp al 260 466-1138 (link en la bio). Mandáselo a alguien que tenga un negocio.
+
+Fuente: Fogg y otros (2002), "How Do People Evaluate a Web Site's Credibility?", Stanford Web Credibility Project.
+
+#paginaweb #emprendedores #negocioslocales #diseñoweb
+```
+
+## Reel R10 · ¿Sabías que? Kodak y la cámara digital
+
+```texto
+Página web o quedarse atrás: Kodak inventó la cámara digital en 1975… y en 2012 se declaró en quiebra.
+
+Tenían el futuro en la mano y no lo usaron. Que a tu negocio no le pase.
+
+En Hefesto Webs forjamos tu página a medida. Escribime por WhatsApp al 260 466-1138 (link en la bio). Guardalo o mandáselo a alguien que todavía no tiene página.
+
+Fuente: National Inventors Hall of Fame (Steve Sasson, inventor de la cámara digital en Kodak) y la presentación de quiebra de Kodak del 19/01/2012.
+
+#paginaweb #emprendedores #negocioslocales #historiasdenegocios
+```
+
+## Reel R11 · ¿Sabías que? Blockbuster y Netflix
+
+```texto
+Página web y negocios: en el año 2000, Blockbuster pudo comprar Netflix por 50 millones de dólares… y dijo que no.
+
+Hoy Blockbuster casi no existe. No te quedes afuera de internet.
+
+En Hefesto Webs forjamos tu página a medida. Escribime por WhatsApp al 260 466-1138 (link en la bio). Mandáselo a alguien que diga "yo no necesito página".
+
+Fuente: Marc Randolph, cofundador de Netflix, en su libro "That Will Never Work" (2019); chequeo de Newsweek.
+
+#paginaweb #emprendedores #negocioslocales #netflix
+```

@@ -18,7 +18,9 @@ const { validarGuion } = createRequire(import.meta.url)('./gestos.js');
 let munecoReel;
 // HU-17: pantallas del teléfono (sitio, chat, imagen)
 const { validarPantallas } = createRequire(import.meta.url)('./telefono.js');
-try { munecoReel = validarGuion(reel); validarPantallas(reel); } catch (e) { console.error('✗ ' + e.message); process.exit(1); }
+// HU-19: los reels "¿Sabías que…?" ("formato": "sabias") usan otra plantilla (sabias.html) y revisan sus escenas
+const SABIAS = reel.formato === 'sabias';
+try { munecoReel = validarGuion(reel); validarPantallas(reel); if (SABIAS) createRequire(import.meta.url)('./sabias.js').validarEscenas(reel); } catch (e) { console.error('✗ ' + e.message); process.exit(1); }
 const dir = ruta(`${id}/`);
 // HU-17: si el reel muestra un sitio real, se graba en tamaño celular (una vez; con --sitio se vuelve a grabar)
 let sitio = null;
@@ -95,12 +97,12 @@ const puerto = srv.address().port;
 const FPS = 30;
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-await p.goto(`http://localhost:${puerto}/reels/reel.html`, { waitUntil: 'networkidle' });
+await p.goto(`http://localhost:${puerto}/reels/${SABIAS ? 'sabias' : 'reel'}.html`, { waitUntil: 'networkidle' });
 const info = await p.evaluate((d) => window.armar(d), datos);
 writeFileSync(dir + 'subtitulos.json', JSON.stringify(info, null, 1));
 console.log(`${id}: ${info.total.toFixed(1)} s, ${info.chunks.length} subtítulos`);
 // Teléfono (HU-17): dónde queda y si tapa el subtítulo (lo lee el escenario CA-17.3)
-const tel = await p.evaluate(() => window.medirTelefono());
+const tel = await p.evaluate(() => window.medirTelefono ? window.medirTelefono() : null);
 if (tel) { writeFileSync(dir + 'telefono.json', JSON.stringify(tel, null, 1)); console.log(`teléfono: de y=${tel.caja.y0.toFixed(0)} a y=${tel.caja.y1.toFixed(0)}, ${tel.cuadrosTapaTexto} cuadros tapando el subtítulo`); }
 // Muñeco v5: hasta dónde llegan las manos en todo el reel (lo lee el chequeo CA-16.7)
 if (munecoReel === 'v5') {

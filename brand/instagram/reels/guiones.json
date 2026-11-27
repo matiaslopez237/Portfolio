@@ -332,6 +332,150 @@
    ],
    "velocidad": 1.5,
    "arranque": "golpe"
+  },
+  {
+   "id": "R9",
+   "titulo": "¿Sabías que? Te juzgan por tu página",
+   "dato": "D5",
+   "formato": "sabias",
+   "clave": "página web",
+   "voz": "gemini:Algenib",
+   "velocidad": 1.5,
+   "inicioVoz": 0.3,
+   "cola": 0.6,
+   "lineas": [
+    {
+     "texto": "¿Sabías que casi la mitad juzga a una empresa por su página?",
+     "marca": "su página",
+     "escena": {
+      "tipo": "pregunta",
+      "icono": "navegador"
+     }
+    },
+    {
+     "texto": "Lo midió un estudio de Stanford: el 46 por ciento.",
+     "marca": "46",
+     "escena": {
+      "tipo": "numero",
+      "valor": 46,
+      "sufijo": " %",
+      "aro": true,
+      "etiqueta": "juzga si una empresa es confiable por cómo se ve su página"
+     }
+    },
+    {
+     "texto": "Tu página es tu cara en internet.",
+     "marca": "tu cara",
+     "escena": {
+      "tipo": "texto",
+      "icono": "navegador"
+     }
+    },
+    {
+     "texto": "Que no te juzguen mal. En Hefesto Webs forjamos tu página a medida.",
+     "marca": "a medida",
+     "escena": {
+      "tipo": "cierre"
+     }
+    }
+   ]
+  },
+  {
+   "id": "R10",
+   "titulo": "¿Sabías que? Kodak y la cámara digital",
+   "dato": "D3",
+   "formato": "sabias",
+   "clave": "página web",
+   "voz": "gemini:Algenib",
+   "velocidad": 1.5,
+   "inicioVoz": 0.3,
+   "cola": 0.6,
+   "lineas": [
+    {
+     "texto": "¿Sabías que Kodak inventó la cámara digital?",
+     "marca": "Kodak",
+     "escena": {
+      "tipo": "pregunta",
+      "icono": "camara"
+     }
+    },
+    {
+     "texto": "Fue en 1975. Y en 2012 se declaró en quiebra.",
+     "marca": "quiebra",
+     "escena": {
+      "tipo": "fechas",
+      "desde": 1975,
+      "hasta": 2012,
+      "etiquetaDesde": "Inventa la cámara digital",
+      "etiquetaHasta": "Se declara en quiebra"
+     }
+    },
+    {
+     "texto": "Tenían el futuro en la mano y no lo usaron.",
+     "marca": "no lo usaron",
+     "escena": {
+      "tipo": "texto",
+      "icono": "camara"
+     }
+    },
+    {
+     "texto": "Que a tu negocio no le pase. En Hefesto Webs forjamos tu página a medida.",
+     "marca": "a medida",
+     "escena": {
+      "tipo": "cierre"
+     }
+    }
+   ]
+  },
+  {
+   "id": "R11",
+   "titulo": "¿Sabías que? Blockbuster y Netflix",
+   "dato": "D4",
+   "formato": "sabias",
+   "clave": "página web",
+   "voz": "gemini:Algenib",
+   "velocidad": 1.5,
+   "inicioVoz": 0.3,
+   "cola": 0.6,
+   "lineas": [
+    {
+     "texto": "¿Sabías que Blockbuster pudo comprar Netflix?",
+     "marca": "Netflix",
+     "escena": {
+      "tipo": "pregunta",
+      "icono": "cassette"
+     }
+    },
+    {
+     "texto": "En el año 2000, por 50 millones de dólares.",
+     "marca": "50 millones",
+     "escena": {
+      "tipo": "numero",
+      "valor": 50,
+      "prefijo": "US$ ",
+      "sufijo": " M",
+      "etiqueta": "para comprar Netflix, en el año 2000"
+     }
+    },
+    {
+     "texto": "Y dijo que no.",
+     "marca": "no",
+     "escena": {
+      "tipo": "no"
+     }
+    },
+    {
+     "texto": "Hoy Blockbuster casi no existe.",
+     "marca": "casi no existe"
+    },
+    {
+     "texto": "No te quedes afuera. En Hefesto Webs forjamos tu página a medida.",
+     "marca": "a medida",
+     "escena": {
+      "tipo": "cierre"
+     }
+    }
+   ]
   }
  ]
 }

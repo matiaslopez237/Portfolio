@@ -145,7 +145,15 @@ Historia → Spec → Criterio → Cómo se verifica → Estado. Generada con la
 | HU-17 | CA-17.9 | Escenario BDD | ✓ | `subtitulos.json` › `arranque` (R3, R5, R6): voz a los 0,3 s, texto en el cuadro 0, golpe y chispas |
 | HU-17 | CA-17.7 | Checklist (firma Matias) | pendiente | muestras en `brand/instagram/reels/R3` a `R6` |
 
+| HU-19 | CA-19.1 | Escenario BDD `features/HU-19-reels-sabias-que.feature` | ✓ | `brand/instagram/datos/datos.md` (7 datos con fuente; D3, D4 y D5 aprobados) |
+| HU-19 | CA-19.2 | Escenario BDD | ✓ | `R9.mp4`, `R10.mp4`, `R11.mp4` |
+| HU-19 | CA-19.3 | Escenario BDD + test (node) `test/sabias.test.mjs` | ✓ | `subtitulos.json` › `sabias` · `sabias.js` (la primera escena es la pregunta) |
+| HU-19 | CA-19.4 | Escenario BDD + test (node) | ✓ | `subtitulos.json` (datoDesde, cierre) |
+| HU-19 | CA-19.5 | Escenario BDD | ✓ | `brand/instagram/textos.md` (línea "Fuente:") |
+| HU-19 | CA-19.6 | Checklist (firma Matias) | pendiente | `R9` a `R11` |
+
 ## Huecos
+- HU-19: falta firmar CA-19.6. Commits [RED] 992863a → [GREEN] (este). Sin programar.
 - HU-17: faltan las firmas de CA-17.6 y CA-17.7. El R4 cambió a 3 errores nuevos (el original repetía el R1 y el C2). Commits [RED] 56b0558 → [GREEN] (este). Los reels no están programados: las filas "Reel por hacer" pasan a "Reel" con el OK de Matias.
 - HU-16: falta CA-16.8 (checklist, se firma al ver el R3 con el muñeco v5). Verificación liviana por decisión de Matias (tests de node y chequeos, sin BDD ni RED/GREEN). El P16 (prueba con la voz del R2) se sacó: el R2 pasó al v5.
 - HU-12: ninguno. Commits [RED] 662f7b7 → [GREEN] (este). Se adaptaron CA-06.1 (fondo en las placas), CA-08.3 (logo 3D) y CA-08.5 (placas). Publicada el 2026-11-14.

@@ -1,0 +1,46 @@
+{
+ "total": 8.98,
+ "voz": 0.3,
+ "cierre": 5.78,
+ "primeraLinea": {
+  "ini": 0.3,
+  "fin": 2.0829999999999997
+ },
+ "sabias": {
+  "preguntaCuadro0": 1,
+  "movimiento": true,
+  "datoDesde": 2.313
+ },
+ "chunks": [
+  {
+   "ini": 0,
+   "fin": 2.163,
+   "palabras": 12,
+   "texto": "¿Sabías que casi la mitad juzga a una empresa por su página?"
+  },
+  {
+   "ini": 2.163,
+   "fin": 4.3660000000000005,
+   "palabras": 10,
+   "texto": "Lo midió un estudio de Stanford: el 46 por ciento."
+  },
+  {
+   "ini": 4.3660000000000005,
+   "fin": 5.867000000000001,
+   "palabras": 7,
+   "texto": "Tu página es tu cara en internet."
+  },
+  {
+   "ini": 5.867000000000001,
+   "fin": 7.368,
+   "palabras": 5,
+   "texto": "Que no te juzguen mal."
+  },
+  {
+   "ini": 7.368,
+   "fin": 8.869,
+   "palabras": 8,
+   "texto": "En Hefesto Webs forjamos tu página a medida."
+  }
+ ]
+}

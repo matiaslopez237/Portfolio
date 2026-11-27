@@ -1,0 +1,46 @@
+{
+ "total": 8.867,
+ "voz": 0.3,
+ "cierre": 5.667,
+ "primeraLinea": {
+  "ini": 0.3,
+  "fin": 1.647
+ },
+ "sabias": {
+  "preguntaCuadro0": 1,
+  "movimiento": true,
+  "datoDesde": 1.833
+ },
+ "chunks": [
+  {
+   "ini": 0,
+   "fin": 1.727,
+   "palabras": 6,
+   "texto": "¿Sabías que Blockbuster pudo comprar Netflix?"
+  },
+  {
+   "ini": 1.727,
+   "fin": 3.654,
+   "palabras": 9,
+   "texto": "En el año 2000, por 50 millones de dólares."
+  },
+  {
+   "ini": 3.654,
+   "fin": 5.154999999999999,
+   "palabras": 4,
+   "texto": "Y dijo que no."
+  },
+  {
+   "ini": 5.154999999999999,
+   "fin": 6.655999999999999,
+   "palabras": 5,
+   "texto": "Hoy Blockbuster casi no existe."
+  },
+  {
+   "ini": 6.655999999999999,
+   "fin": 8.322,
+   "palabras": 12,
+   "texto": "No te quedes afuera. En Hefesto Webs forjamos tu página a medida."
+  }
+ ]
+}
