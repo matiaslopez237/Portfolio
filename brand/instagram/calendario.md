@@ -50,8 +50,9 @@
 | 2026-12-09 | Miércoles | Reel por hacer | Lugar para un reel nuevo (R2 en adelante) | Se cambia a "Reel" cuando el video y su texto estén aprobados |
 | 2026-12-10 | Jueves | Historia | Compartir el reel del miércoles + pregunta | Pilar oferta · etapa escribe |
 | 2026-12-11 | Viernes | Carrusel | Carrusel C9 · Caso Zenti | Trabajos · Diego · Compara |
-| 2026-12-12 | Sábado | Reel por hacer | Lugar para un reel nuevo (R2 en adelante) | Se cambia a "Reel" cuando el video y su texto estén aprobados |
+| 2026-12-12 | Sábado | Reel | Reel R9 · ¿Sabías que? Te juzgan por tu página | ¿Sabías que? (HU-19) · dato D5, Stanford |
 | 2026-12-12 | Sábado | Historia | Historia con sticker de WhatsApp: "Consultame" | Pilar oferta · etapa escribe |
+| 2026-12-13 | Domingo | Reel | Reel R5 · Antes y después: Quiropraxia Cipolletti | Caso real (HU-17) · sin página / con página |
 
 ## Semana 5
 
@@ -59,17 +60,19 @@
 | --- | --- | --- | --- | --- |
 | 2026-12-14 | Lunes | Carrusel | Carrusel C10 · Tu propio dominio | Consejos · Todas · Busca |
 | 2026-12-15 | Martes | Historia | Encuesta sobre el tema del carrusel del lunes | Pilar oferta · etapa escribe |
-| 2026-12-16 | Miércoles | Reel por hacer | Lugar para un reel nuevo (R2 en adelante) | Se cambia a "Reel" cuando el video y su texto estén aprobados |
+| 2026-12-16 | Miércoles | Reel | Reel R10 · ¿Sabías que? Kodak y la cámara digital | ¿Sabías que? (HU-19) · dato D3, Kodak |
 | 2026-12-17 | Jueves | Historia | Compartir el reel del miércoles + pregunta | Pilar oferta · etapa escribe |
 | 2026-12-18 | Viernes | Carrusel | Carrusel C11 · Caso tienda con panel | Trabajos · Diego · Compara |
-| 2026-12-19 | Sábado | Reel por hacer | Lugar para un reel nuevo (R2 en adelante) | Se cambia a "Reel" cuando el video y su texto estén aprobados |
+| 2026-12-19 | Sábado | Reel | Reel R6 · Lista gratis para revisar tu web | Regalo (HU-17) · comentá PÁGINA: Matias manda la lista por mensaje |
 | 2026-12-19 | Sábado | Historia | Historia con sticker de WhatsApp: "Consultame" | Pilar oferta · etapa escribe |
+| 2026-12-20 | Domingo | Reel | Reel R11 · ¿Sabías que? Blockbuster y Netflix | ¿Sabías que? (HU-19) · dato D4, Blockbuster |
 
 ## Semana 6
 
 | Fecha | Día | Formato | Pieza | Idea |
 | --- | --- | --- | --- | --- |
 | 2026-12-21 | Lunes | Carrusel | Carrusel C12 · La página de tu consultorio | Consejos · Laura · Descubre |
+| 2026-12-23 | Miércoles | Reel | Reel R3 · Así se pide turno | Caso real (HU-17) · el recorrido en quiropraxiacipolletti.com |
 
 ## Para los carruseles nuevos (C13 en adelante)
 Se agregan a `contenido.json` › `carruseles` y a `textos.md` con el mismo formato, se corre `node brand/instagram/generar.mjs --solo=carruseles` y se suma la fila "Carrusel" acá.
