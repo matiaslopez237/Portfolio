@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Precios — Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:          #080808;
+  --bg2:         #0d0d0d;
+  --bg3:         #121212;
+  --border:      #1e1e1e;
+  --text:        #f2f2f2;
+  --text-muted:  #909090;
+  --text-mid:    #b8b8b8;
+  --accent:      #6c63ff;
+  --accent-soft: rgba(108,99,255,0.1);
+  --accent-glow: rgba(108,99,255,0.22);
+  --accent2:     #a78bfa;
+  --radius-m:    14px;
+  --radius-l:    20px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: 'Syne', sans-serif; }
+
+/* ── SECTION ── */
+.precios-section {
+  width: 100%;
+  max-width: 1100px;
+}
+
+.section-header { margin-bottom: 64px; }
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.section-tag::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--accent);
+  display: block;
+}
+
+.section-header h2 {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.section-header p {
+  font-size: 15px;
+  color: var(--text-muted);
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+/* ── GRID ── */
+.precios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── CARD ── */
+.precio-card {
+  background: #0a0a0a;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  padding: 36px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  overflow: hidden;
+}
+
+.precio-card:hover {
+  border-color: rgba(108,99,255,0.35);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(108,99,255,0.08);
+}
+
+/* Card destacada */
+.precio-card.featured {
+  background: #0c0b18;
+  border-color: rgba(108,99,255,0.4);
+  box-shadow: 0 0 0 1px rgba(108,99,255,0.15), 0 24px 60px rgba(0,0,0,0.5);
+}
+.precio-card.featured:hover {
+  border-color: rgba(108,99,255,0.65);
+  box-shadow: 0 0 0 1px rgba(108,99,255,0.25), 0 28px 70px rgba(0,0,0,0.6), 0 0 60px rgba(108,99,255,0.12);
+}
+
+/* Glow interno en featured */
+.precio-card.featured::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 260px; height: 180px;
+  background: radial-gradient(ellipse, rgba(108,99,255,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Badge "Popular" */
+.badge {
+  position: absolute;
+  top: 20px; right: 20px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+/* Ícono */
+.plan-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(108,99,255,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* Nombre */
+.plan-name {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+/* Precio */
+.plan-price {
+  font-family: 'Syne', sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.plan-price sup {
+  font-size: 18px;
+  vertical-align: super;
+  letter-spacing: 0;
+  font-weight: 700;
+  margin-right: 1px;
+  opacity: 0.7;
+}
+.plan-currency {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* Descripción */
+.plan-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 28px;
+  min-height: 54px;
+}
+
+/* Divider */
+.plan-divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 24px;
+}
+
+/* Features list */
+.plan-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 32px;
+  flex: 1;
+}
+
+.plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.4;
+}
+
+.plan-features li .check {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid rgba(108,99,255,0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.plan-features li .check svg {
+  width: 10px; height: 10px;
+  stroke: var(--accent);
+}
+
+/* CTA */
+.plan-cta {
+  display: block;
+  text-align: center;
+  padding: 13px 24px;
+  border-radius: var(--radius-m);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  border: none;
+}
+
+.plan-cta.outline {
+  background: transparent;
+  color: var(--text-mid);
+  border: 1px solid var(--border);
+}
+.plan-cta.outline:hover {
+  border-color: rgba(108,99,255,0.4);
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.plan-cta.filled {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 24px rgba(108,99,255,0.35);
+}
+.plan-cta.filled:hover {
+  background: #7d75ff;
+  box-shadow: 0 6px 32px rgba(108,99,255,0.5);
+}
+
+/* Nota al pie */
+.precios-nota {
+  text-align: center;
+  margin-top: 36px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.precios-nota a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.precios-nota a:hover { text-decoration: underline; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .precios-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .precio-card.featured { order: -1; }
+}
+</style>
+</head>
+<body>
+
+<section class="precios-section">
+  <div class="section-header">
+    <span class="section-tag">Inversión</span>
+    <h2>Planes y precios</h2>
+    <p>Soluciones a medida para cada etapa de tu negocio. Sin costos ocultos.</p>
+  </div>
+
+  <div class="precios-grid">
+
+    <!-- LANDING PAGE -->
+    <div class="precio-card">
+      <div class="plan-icon">🚀</div>
+      <p class="plan-name">Landing Page</p>
+      <p class="plan-price"><sup>$</sup>250.000</p>
+      <p class="plan-currency">ARS · precio desde</p>
+      <p class="plan-desc">Ideal para presentar tu negocio, servicio o producto con una página profesional y lista para convertir.</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Diseño personalizado</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Adaptada a mobile y desktop</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Formulario de contacto</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Enlace a WhatsApp</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Optimización SEO básica</li>
+      </ul>
+      <a href="#contacto" class="plan-cta outline">Consultar</a>
+    </div>
+
+    <!-- ECOMMERCE WP — DESTACADA -->
+    <div class="precio-card featured">
+      <span class="badge">Popular</span>
+      <div class="plan-icon">🛒</div>
+      <p class="plan-name">Tienda WhatsApp</p>
+      <p class="plan-price"><sup>$</sup>500.000</p>
+      <p class="plan-currency">ARS · precio desde</p>
+      <p class="plan-desc">Catálogo de productos online con pedidos directos por WhatsApp. Perfecto para empezar a vender sin comisiones.</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Todo lo del plan Landing</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Catálogo con hasta 50 productos</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Carrito + pedido por WhatsApp</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Panel de administración</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Sin comisiones por venta</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Optimización SEO completa</li>
+      </ul>
+      <a href="#contacto" class="plan-cta filled">Consultar</a>
+    </div>
+
+    <!-- ECOMMERCE PAGO ONLINE -->
+    <div class="precio-card">
+      <div class="plan-icon">💳</div>
+      <p class="plan-name">Tienda con pagos</p>
+      <p class="plan-price"><sup>$</sup>800.000</p>
+      <p class="plan-currency">ARS · precio desde</p>
+      <p class="plan-desc">E-commerce completo con pasarela de pago integrada. Tus clientes compran y pagan directamente desde la web.</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Todo lo del plan Tienda WP</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Integración MercadoPago / Stripe</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Checkout con tarjeta / transferencia</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Gestión de stock y pedidos</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Notificaciones automáticas</li>
+        <li><span class="check"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,5 4.5,8.5 10.5,1.5"/></svg></span> Soporte post-lanzamiento</li>
+      </ul>
+      <a href="#contacto" class="plan-cta outline">Consultar</a>
+    </div>
+
+  </div>
+
+  <p class="precios-nota">
+    ¿Necesitás algo diferente? <a href="#contacto">Hablemos</a> y armamos un presupuesto a medida.
+  </p>
+</section>
+
+</body>
+</html>

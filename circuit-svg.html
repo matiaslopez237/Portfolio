@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Circuit Board SVG</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; min-height: 100vh; overflow: hidden; background: #f4eef9; }
+  #svg-host { position: fixed; inset: 0; }
+  #svg-host svg { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+
+<div id="svg-host"></div>
+<div id="tweaks-root"></div>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "violetHue": 306,
+  "darkMode": true,
+  "density": 2.2,
+  "lineWeight": 2.6,
+  "seed": 32
+}/*EDITMODE-END*/;
+
+/* ---------------- RNG ---------------- */
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+/* ---------------- Occupancy grid ---------------- */
+function makeGrid(width, height, cellSize) {
+  const gridW = Math.ceil(width / cellSize) + 2;
+  const gridH = Math.ceil(height / cellSize) + 2;
+  return { data: new Uint8Array(gridW * gridH), w: gridW, h: gridH, cs: cellSize };
+}
+function rectHits(g, x, y, w, h) {
+  const x0 = Math.floor(x / g.cs), y0 = Math.floor(y / g.cs);
+  const x1 = Math.floor((x + w) / g.cs), y1 = Math.floor((y + h) / g.cs);
+  for (let cy = y0; cy <= y1; cy++) {
+    if (cy < 0 || cy >= g.h) continue;
+    for (let cx = x0; cx <= x1; cx++) {
+      if (cx < 0 || cx >= g.w) continue;
+      if (g.data[cy * g.w + cx]) return true;
+    }
+  }
+  return false;
+}
+function stampRect(g, x, y, w, h, pad = 0) {
+  const x0 = Math.floor((x - pad) / g.cs), y0 = Math.floor((y - pad) / g.cs);
+  const x1 = Math.floor((x + w + pad) / g.cs), y1 = Math.floor((y + h + pad) / g.cs);
+  for (let cy = y0; cy <= y1; cy++) {
+    if (cy < 0 || cy >= g.h) continue;
+    for (let cx = x0; cx <= x1; cx++) {
+      if (cx < 0 || cx >= g.w) continue;
+      g.data[cy * g.w + cx] = 1;
+    }
+  }
+}
+function stampSegment(g, x1, y1, x2, y2, pad) {
+  const len = Math.hypot(x2-x1, y2-y1);
+  const steps = Math.max(1, Math.ceil(len / (g.cs * 0.5)));
+  const padCells = Math.ceil(pad / g.cs);
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const x = x1 + (x2-x1)*t;
+    const y = y1 + (y2-y1)*t;
+    const cxC = Math.floor(x / g.cs), cyC = Math.floor(y / g.cs);
+    for (let dy = -padCells; dy <= padCells; dy++) {
+      const cy = cyC + dy;
+      if (cy < 0 || cy >= g.h) continue;
+      for (let dx = -padCells; dx <= padCells; dx++) {
+        const cx = cxC + dx;
+        if (cx < 0 || cx >= g.w) continue;
+        g.data[cy * g.w + cx] = 1;
+      }
+    }
+  }
+}
+function stampCircle(g, cx, cy, r) {
+  const cells = Math.ceil(r / g.cs);
+  const cxC = Math.floor(cx / g.cs), cyC = Math.floor(cy / g.cs);
+  for (let dy = -cells; dy <= cells; dy++) {
+    for (let dx = -cells; dx <= cells; dx++) {
+      const ccX = (cxC + dx + 0.5) * g.cs, ccY = (cyC + dy + 0.5) * g.cs;
+      if (Math.hypot(ccX - cx, ccY - cy) > r) continue;
+      const gx = cxC + dx, gy = cyC + dy;
+      if (gx < 0 || gy < 0 || gx >= g.w || gy >= g.h) continue;
+      g.data[gy * g.w + gx] = 1;
+    }
+  }
+}
+function circleHits(g, cx, cy, r) {
+  const cells = Math.ceil(r / g.cs);
+  const cxC = Math.floor(cx / g.cs), cyC = Math.floor(cy / g.cs);
+  for (let dy = -cells; dy <= cells; dy++) {
+    for (let dx = -cells; dx <= cells; dx++) {
+      const ccX = (cxC + dx + 0.5) * g.cs, ccY = (cyC + dy + 0.5) * g.cs;
+      if (Math.hypot(ccX - cx, ccY - cy) > r) continue;
+      const gx = cxC + dx, gy = cyC + dy;
+      if (gx < 0 || gy < 0 || gx >= g.w || gy >= g.h) continue;
+      if (g.data[gy * g.w + gx]) return true;
+    }
+  }
+  return false;
+}
+// Raycast: how far can we travel along (ux,uy) before hitting an occupied cell or canvas edge
+function safeSegLen(g, x, y, ux, uy, maxLen, margin, width, height) {
+  const step = g.cs * 0.5;
+  let len = step;
+  while (len < maxLen) {
+    const nx = x + ux * len, ny = y + uy * len;
+    if (nx < margin || ny < margin || nx > width - margin || ny > height - margin) {
+      return Math.max(0, len - step);
+    }
+    const cx = Math.floor(nx / g.cs), cy = Math.floor(ny / g.cs);
+    if (cx >= 0 && cy >= 0 && cx < g.w && cy < g.h && g.data[cy * g.w + cx]) {
+      return Math.max(0, len - step);
+    }
+    len += step;
+  }
+  return maxLen;
+}
+
+/* ---------------- Generator ---------------- */
+function generateCircuit({ width, height, seed, density }) {
+  const rand = mulberry32(seed * 9973 + 1);
+  const grid = makeGrid(width, height, 4);
+
+  const chips = [];
+  const pads = [];
+  const vias = [];
+  const traces = [];
+
+  // Chip templates — try larger first so they grab good locations
+  const templates = [
+    { kind: 'big-square',   sizeMin: 70, sizeMax: 95,  pinSides: ['l','r','t','b'], pinsPerSide: 9,  pinLen: 12, count: 2 * density },
+    { kind: 'big-square',   sizeMin: 60, sizeMax: 85,  pinSides: ['l','r','t','b'], pinsPerSide: 8,  pinLen: 11, count: 2 * density },
+    { kind: 'long-dip',     wMin: 80, wMax: 130, hMin: 30, hMax: 45, pinSides: ['t','b'], pinsPerSide: 8, pinLen: 10, count: 2 * density },
+    { kind: 'med-square',   sizeMin: 42, sizeMax: 56,  pinSides: ['l','r','t','b'], pinsPerSide: 6,  pinLen: 9, count: 4 * density },
+    { kind: 'small-spider', sizeMin: 18, sizeMax: 26,  pinSides: ['l','r','t','b'], pinsPerSide: 3,  pinLen: 8, count: 8 * density },
+    { kind: 'tiny',         sizeMin: 11, sizeMax: 14,  pinSides: ['l','r','t','b'], pinsPerSide: 1,  pinLen: 6, count: 10 * density },
+  ];
+
+  function placeChip(tmpl) {
+    const isLong = tmpl.kind === 'long-dip';
+    const w = isLong
+      ? (tmpl.wMin + rand() * (tmpl.wMax - tmpl.wMin))
+      : (tmpl.sizeMin + rand() * (tmpl.sizeMax - tmpl.sizeMin));
+    const h = isLong
+      ? (tmpl.hMin + rand() * (tmpl.hMax - tmpl.hMin))
+      : w * (0.95 + rand() * 0.1);
+
+    const margin = 28;
+    const x = margin + rand() * Math.max(1, width - margin * 2 - w);
+    const y = margin + rand() * Math.max(1, height - margin * 2 - h);
+    const sides = tmpl.pinSides;
+    const bbox = {
+      x: x - (sides.includes('l') ? tmpl.pinLen : 0) - 4,
+      y: y - (sides.includes('t') ? tmpl.pinLen : 0) - 4,
+      w: w + (sides.includes('l') ? tmpl.pinLen : 0) + (sides.includes('r') ? tmpl.pinLen : 0) + 8,
+      h: h + (sides.includes('t') ? tmpl.pinLen : 0) + (sides.includes('b') ? tmpl.pinLen : 0) + 8,
+    };
+    if (rectHits(grid, bbox.x, bbox.y, bbox.w, bbox.h)) return null;
+    stampRect(grid, bbox.x, bbox.y, bbox.w, bbox.h, 6);
+
+    // Build pin endpoint list
+    const pins = [];
+    for (const side of sides) {
+      const n = tmpl.pinsPerSide;
+      for (let i = 0; i < n; i++) {
+        const t = (i + 1) / (n + 1);
+        let inX, inY, dx, dy;
+        if (side === 'l') { inX = x; inY = y + h * t; dx = -1; dy = 0; }
+        else if (side === 'r') { inX = x + w; inY = y + h * t; dx = 1; dy = 0; }
+        else if (side === 't') { inX = x + w * t; inY = y; dx = 0; dy = -1; }
+        else { inX = x + w * t; inY = y + h; dx = 0; dy = 1; }
+        const outX = inX + dx * tmpl.pinLen;
+        const outY = inY + dy * tmpl.pinLen;
+        pins.push({ inX, inY, outX, outY, dx, dy });
+      }
+    }
+    return { x, y, w, h, kind: tmpl.kind, pins };
+  }
+
+  for (const tmpl of templates) {
+    const target = Math.floor(tmpl.count);
+    let placed = 0, attempts = 0;
+    while (placed < target && attempts < target * 30) {
+      const c = placeChip(tmpl);
+      if (c) { chips.push(c); placed++; }
+      attempts++;
+    }
+  }
+
+  // Route a Manhattan trace from a pin's outer endpoint
+  function routeFromPin(pin) {
+    let x = pin.outX, y = pin.outY;
+    let ux = pin.dx, uy = pin.dy;
+    const points = [[x, y]];
+
+    // Segment 1: continue in pin direction
+    const try1 = 18 + rand() * 90;
+    const len1 = safeSegLen(grid, x, y, ux, uy, try1, 14, width, height);
+    if (len1 < 8) return null;
+    x += ux * len1; y += uy * len1;
+    points.push([x, y]);
+
+    // Optional bends (1–3 turns)
+    const bendCount = 1 + Math.floor(rand() * 3);
+    for (let k = 0; k < bendCount; k++) {
+      const sign = rand() > 0.5 ? 1 : -1;
+      const newUx = sign > 0 ? -uy : uy;
+      const newUy = sign > 0 ? ux : -ux;
+      ux = newUx; uy = newUy;
+      const tryL = 12 + rand() * 110;
+      const segL = safeSegLen(grid, x, y, ux, uy, tryL, 14, width, height);
+      if (segL < 8) break;
+      x += ux * segL; y += uy * segL;
+      points.push([x, y]);
+    }
+
+    // Stamp the polyline
+    for (let i = 1; i < points.length; i++) {
+      stampSegment(grid, points[i-1][0], points[i-1][1], points[i][0], points[i][1], 3);
+    }
+    return { points, end: { x, y } };
+  }
+
+  // From each pin: maybe route a trace, end with a pad
+  for (const chip of chips) {
+    for (const pin of chip.pins) {
+      if (rand() > 0.78) continue; // ~78% of pins get a trace
+      const result = routeFromPin(pin);
+      if (!result) continue;
+      traces.push({ points: result.points });
+      // End-pad
+      const padR = 1.6 + rand() * 1.6;
+      pads.push({ x: result.end.x, y: result.end.y, r: padR });
+      stampCircle(grid, result.end.x, result.end.y, padR + 3);
+    }
+  }
+
+  // Some standalone "bus" traces — start at a random free spot, run a few segments
+  const busCount = Math.floor(20 * density);
+  for (let i = 0; i < busCount * 6; i++) {
+    if (traces.length > 280) break;
+    const x0 = 20 + rand() * (width - 40);
+    const y0 = 20 + rand() * (height - 40);
+    // ensure starting spot is free
+    if (circleHits(grid, x0, y0, 4)) continue;
+    // pick a cardinal direction
+    const dirIdx = Math.floor(rand() * 4);
+    const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+    let ux = dirs[dirIdx][0], uy = dirs[dirIdx][1];
+    let x = x0, y = y0;
+    const points = [[x,y]];
+    const try1 = 25 + rand() * 120;
+    const l1 = safeSegLen(grid, x, y, ux, uy, try1, 14, width, height);
+    if (l1 < 20) continue;
+    x += ux*l1; y += uy*l1; points.push([x,y]);
+    const bends = 1 + Math.floor(rand()*2);
+    for (let k = 0; k < bends; k++) {
+      const sign = rand() > 0.5 ? 1 : -1;
+      const nUx = sign > 0 ? -uy : uy;
+      const nUy = sign > 0 ? ux : -ux;
+      ux = nUx; uy = nUy;
+      const tl = 20 + rand() * 100;
+      const sl = safeSegLen(grid, x, y, ux, uy, tl, 14, width, height);
+      if (sl < 10) break;
+      x += ux*sl; y += uy*sl; points.push([x,y]);
+    }
+    for (let i2 = 1; i2 < points.length; i2++) {
+      stampSegment(grid, points[i2-1][0], points[i2-1][1], points[i2][0], points[i2][1], 3);
+    }
+    traces.push({ points });
+    // start pad
+    pads.push({ x: x0, y: y0, r: 1.8 + rand() * 1.4 });
+    // end pad
+    pads.push({ x, y, r: 1.8 + rand() * 1.4 });
+  }
+
+  // Standalone vias — small filled dots between things
+  const viaTarget = Math.floor(40 * density);
+  let vAttempts = 0;
+  while (vias.length < viaTarget && vAttempts < viaTarget * 12) {
+    const x = 10 + rand() * (width - 20);
+    const y = 10 + rand() * (height - 20);
+    const r = 1.4 + rand() * 1.2;
+    if (!circleHits(grid, x, y, r + 3)) {
+      vias.push({ x, y, r });
+      stampCircle(grid, x, y, r + 3);
+    }
+    vAttempts++;
+  }
+
+  return { chips, traces, pads, vias };
+}
+
+/* ---------------- SVG render ---------------- */
+const { useEffect, useMemo, useRef, useState } = React;
+
+function ChipShape({ chip, theme, lw }) {
+  const { x, y, w, h, kind, pins } = chip;
+  return (
+    <g>
+      {/* pins */}
+      {pins.map((p, i) => (
+        <line key={`p${i}`}
+          x1={p.inX} y1={p.inY} x2={p.outX} y2={p.outY}
+          stroke={theme.line} strokeWidth={lw} strokeLinecap="round" />
+      ))}
+      {/* body */}
+      <rect x={x} y={y} width={w} height={h}
+        fill={theme.chipFill} stroke={theme.line} strokeWidth={lw} strokeLinejoin="round" rx={2} ry={2} />
+      {/* corner notch indicator */}
+      <circle cx={x + 5} cy={y + 5} r={1.4} fill={theme.line} />
+
+      {/* inner detail by kind */}
+      {(kind === 'big-square') && (
+        <>
+          <rect x={x + w * 0.18} y={y + h * 0.18} width={w * 0.64} height={h * 0.64}
+            fill="none" stroke={theme.line} strokeWidth={lw * 0.7} rx={1} />
+          {/* pin label hash marks inside */}
+          {pins.map((p, i) => {
+            // small marks just inside the edge
+            const inset = 6;
+            let mx1, my1, mx2, my2;
+            if (p.dx === -1) { mx1 = x + inset; my1 = p.inY; mx2 = x + inset + 4; my2 = p.inY; }
+            else if (p.dx === 1) { mx1 = x + w - inset; my1 = p.inY; mx2 = x + w - inset - 4; my2 = p.inY; }
+            else if (p.dy === -1) { mx1 = p.inX; my1 = y + inset; mx2 = p.inX; my2 = y + inset + 4; }
+            else { mx1 = p.inX; my1 = y + h - inset; mx2 = p.inX; my2 = y + h - inset - 4; }
+            return <line key={`m${i}`} x1={mx1} y1={my1} x2={mx2} y2={my2}
+              stroke={theme.line} strokeWidth={lw * 0.6} strokeLinecap="round" />;
+          })}
+        </>
+      )}
+      {(kind === 'long-dip') && (
+        <rect x={x + 4} y={y + 4} width={w - 8} height={h - 8}
+          fill="none" stroke={theme.line} strokeWidth={lw * 0.6} rx={1} />
+      )}
+      {(kind === 'med-square') && (
+        <rect x={x + 4} y={y + 4} width={w - 8} height={h - 8}
+          fill="none" stroke={theme.line} strokeWidth={lw * 0.6} rx={1} />
+      )}
+    </g>
+  );
+}
+
+function CircuitSvg({ data, theme, lw, width, height, svgRef }) {
+  if (!data) return null;
+  return (
+    <svg ref={svgRef} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid slice"
+         xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={theme.bg1} />
+          <stop offset="1" stopColor={theme.bg2} />
+        </linearGradient>
+        <radialGradient id="bg-vignette" cx="0.5" cy="0.5" r="0.7">
+          <stop offset="0" stopColor={theme.bgHi} stopOpacity="1" />
+          <stop offset="1" stopColor={theme.bg2} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      <rect width={width} height={height} fill="url(#bg-grad)" />
+      <rect width={width} height={height} fill="url(#bg-vignette)" />
+
+      {/* Traces */}
+      <g fill="none" stroke={theme.line} strokeWidth={lw} strokeLinecap="round" strokeLinejoin="round">
+        {data.traces.map((tr, i) => (
+          <polyline key={i} points={tr.points.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')} />
+        ))}
+      </g>
+
+      {/* Chips */}
+      <g>
+        {data.chips.map((c, i) => <ChipShape key={i} chip={c} theme={theme} lw={lw} />)}
+      </g>
+
+      {/* Pads — hollow circles */}
+      <g stroke={theme.line} strokeWidth={lw} fill={theme.bg1}>
+        {data.pads.map((p, i) => (
+          <circle key={i} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={p.r.toFixed(2)} />
+        ))}
+      </g>
+
+      {/* Vias — filled dots */}
+      <g fill={theme.line}>
+        {data.vias.map((v, i) => (
+          <circle key={i} cx={v.x.toFixed(1)} cy={v.y.toFixed(1)} r={v.r.toFixed(2)} />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/* ---------------- App ---------------- */
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const [size, setSize] = useState({ w: window.innerWidth, h: window.innerHeight });
+  const svgRef = useRef(null);
+
+  useEffect(() => {
+    const onResize = () => setSize({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const data = useMemo(() => generateCircuit({
+    width: size.w, height: size.h,
+    seed: tweaks.seed,
+    density: tweaks.density,
+  }), [size.w, size.h, tweaks.seed, tweaks.density]);
+
+  const theme = useMemo(() => {
+    const hue = tweaks.violetHue;
+    if (tweaks.darkMode) {
+      return {
+        bg1: `oklch(0.13 0.04 ${hue})`,
+        bg2: `oklch(0.08 0.03 ${hue})`,
+        bgHi: `oklch(0.20 0.06 ${hue})`,
+        line: `oklch(0.78 0.20 ${hue})`,
+        chipFill: `oklch(0.10 0.04 ${hue})`,
+      };
+    }
+    return {
+      bg1: `oklch(0.97 0.012 ${hue})`,
+      bg2: `oklch(0.92 0.022 ${hue})`,
+      bgHi: `oklch(1.00 0.005 ${hue})`,
+      line: `oklch(0.38 0.16 ${hue})`,
+      chipFill: `oklch(0.95 0.018 ${hue})`,
+    };
+  }, [tweaks.violetHue, tweaks.darkMode]);
+
+  // Host body bg to match theme
+  useEffect(() => {
+    document.body.style.background = theme.bg2;
+  }, [theme.bg2]);
+
+  // Mount SVG into host
+  useEffect(() => {
+    const host = document.getElementById('svg-host');
+    const root = ReactDOM.createRoot(host);
+    root.render(
+      <CircuitSvg data={data} theme={theme} lw={tweaks.lineWeight}
+        width={size.w} height={size.h} svgRef={svgRef} />
+    );
+    return () => root.unmount();
+  }, [data, theme, tweaks.lineWeight, size.w, size.h]);
+
+  function downloadSvg() {
+    if (!svgRef.current) return;
+    const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svgRef.current);
+    const blob = new Blob([xml], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `circuit-violet-${tweaks.seed}.svg`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  return (
+    <TweaksPanel title="Tweaks">
+      <TweakSection title="Color">
+        <TweakToggle label="Modo oscuro" value={tweaks.darkMode}
+          onChange={(v) => setTweak('darkMode', v)} />
+        <TweakSlider label="Tono violeta" value={tweaks.violetHue} min={250} max={330} step={1}
+          onChange={(v) => setTweak('violetHue', v)} />
+      </TweakSection>
+      <TweakSection title="Circuito">
+        <TweakSlider label="Densidad" value={tweaks.density} min={0.4} max={2.2} step={0.1}
+          onChange={(v) => setTweak('density', v)} />
+        <TweakSlider label="Grosor de línea" value={tweaks.lineWeight} min={0.8} max={3} step={0.1}
+          onChange={(v) => setTweak('lineWeight', v)} />
+        <TweakSlider label="Semilla" value={tweaks.seed} min={1} max={80} step={1}
+          onChange={(v) => setTweak('seed', v)} />
+      </TweakSection>
+      <TweakSection title="Exportar">
+        <TweakButton label="Descargar SVG" onClick={downloadSvg} />
+      </TweakSection>
+    </TweaksPanel>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<App />);
+</script>
+
+</body>
+</html>
