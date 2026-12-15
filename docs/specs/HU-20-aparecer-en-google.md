@@ -1,7 +1,7 @@
 # HU-20: Aparecer en Google con el dominio propio
 
 **Historia:** Como dueño del estudio, quiero que mi página aparezca en Google cuando alguien busca "Hefesto Webs" o mi nombre, para que los clientes me encuentren sin pasar por Instagram.
-**Estado de la spec:** Borrador (falta confirmar sin www y DNS, y el OK de Matias)
+**Estado de la spec:** Aprobada
 
 ## Objetivo
 Cuando el dominio propio esté activo, dejar el sitio listo para que Google lo encuentre y lo indexe:
@@ -20,9 +20,9 @@ Cuando el dominio propio esté activo, dejar el sitio listo para que Google lo e
 
 ## Casos límite
 - **El dominio todavía no está activo:** no se toca `index.html`. Se prepara todo, pero se aplica recién cuando Matias confirme que abre con HTTPS.
-- **Subdominio `www`:** propuesta: versión oficial **sin www**; `www.hefestowebs.com` redirige a `hefestowebs.com` (GitHub Pages lo hace solo con los registros DNS correctos). No se sirven las dos.
+- **Subdominio `www`:** decidido: versión oficial **sin www**; `www.hefestowebs.com` redirige a `hefestowebs.com` (GitHub Pages lo hace solo con los registros DNS correctos). No se sirven las dos.
 - **Imagen para compartir:** `og:image` también pasa al dominio nuevo; si no, las vistas previas de WhatsApp pueden mostrar la dirección vieja.
-- **Verificación por DNS vs. etiqueta:** propuesta: propiedad "Dominio" por **DNS** (registro TXT en IONOS), que cubre `www` y `http/https` y no toca el código. Si Matias prefiere la etiqueta HTML, va en el `<head>` y se agrega un chequeo.
+- **Verificación por DNS vs. etiqueta:** decidido: propiedad "Dominio" por **DNS** (registro TXT en IONOS), que cubre `www` y `http/https` y no toca el código. Si Matias prefiere la etiqueta HTML, va en el `<head>` y se agrega un chequeo.
 
 ## Criterios de aceptación
 | CA | Dado / cuando / entonces | Se verifica con |
@@ -52,10 +52,11 @@ Cuando el dominio propio esté activo, dejar el sitio listo para que Google lo e
 
 ## Preguntas abiertas
 - Resuelta: el dominio oficial es `hefestowebs.com`.
-- Propuesta a confirmar: versión **sin www**.
-- Propuesta a confirmar: Search Console por **DNS**.
+- Resuelta: versión oficial **sin www**.
+- Resuelta: Search Console por **DNS**.
 - A verificar por Matias en IONOS: si los otros 3 dominios se pueden redirigir al `.com` sin costo.
 
 ## Historial
 - 2026-12-15: creada como borrador, a partir de la consulta sobre cómo aparecer en Google. El sitio ya tenía `title`, `description`, `canonical`, Open Graph, JSON-LD y `sitemap.xml` con la dirección de `github.io`.
 - 2026-12-15: Matias eligió `hefestowebs.com` como dominio oficial (compró también `.info`, `.store` y `.org` en IONOS, todavía sin entregar). Se propone sin www y verificación por DNS.
+- 2026-12-15: Matias confirmó sin www y verificación por DNS, y aprobó la spec.
