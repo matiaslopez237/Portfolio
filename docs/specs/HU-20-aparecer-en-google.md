@@ -1,7 +1,7 @@
 # HU-20: Aparecer en Google con el dominio propio
 
 **Historia:** Como dueño del estudio, quiero que mi página aparezca en Google cuando alguien busca "Hefesto Webs" o mi nombre, para que los clientes me encuentren sin pasar por Instagram.
-**Estado de la spec:** Borrador (esperando OK de Matias)
+**Estado de la spec:** Borrador (falta confirmar sin www y DNS, y el OK de Matias)
 
 ## Objetivo
 Cuando el dominio propio esté activo, dejar el sitio listo para que Google lo encuentre y lo indexe:
@@ -11,7 +11,7 @@ Cuando el dominio propio esté activo, dejar el sitio listo para que Google lo e
 4. **Verificación de Google Search Console** y envío del sitemap.
 
 ## Reglas
-- **RN-20.1 (dominio):** el dominio es `DOMINIO` (**pendiente: lo define Matias**). No se inventa ni se asume.
+- **RN-20.1 (dominio):** el dominio oficial es `hefestowebs.com` (elegido por Matias). Los otros comprados (`.info`, `.store`, `.org`) no son oficiales; si IONOS lo permite sin costo, redirigen al `.com`.
 - **RN-20.2 (no romper):** Formspree (action y campos), PostHog, WhatsApp y todo lo verificado en HU-05 a HU-08 sigue en verde. No cambian textos, precios ni proyectos.
 - **RN-20.3 (una sola dirección):** el sitio tiene una sola dirección "oficial" (la del dominio nuevo). La de `github.io` solo redirige; GitHub Pages lo hace solo al configurar el dominio.
 - **RN-20.4 (cuentas de Matias):** el DNS en el registrador, la configuración de GitHub Pages (Settings → Pages), Search Console y el perfil de Google Business los hace **Matias**. Claude solo prepara el código y las instrucciones. Nada se publica sin su OK (push incluido).
@@ -20,19 +20,19 @@ Cuando el dominio propio esté activo, dejar el sitio listo para que Google lo e
 
 ## Casos límite
 - **El dominio todavía no está activo:** no se toca `index.html`. Se prepara todo, pero se aplica recién cuando Matias confirme que abre con HTTPS.
-- **Subdominio `www`:** se decide con Matias (pregunta abierta). Debe redirigir a una sola versión, no servir las dos.
+- **Subdominio `www`:** propuesta: versión oficial **sin www**; `www.hefestowebs.com` redirige a `hefestowebs.com` (GitHub Pages lo hace solo con los registros DNS correctos). No se sirven las dos.
 - **Imagen para compartir:** `og:image` también pasa al dominio nuevo; si no, las vistas previas de WhatsApp pueden mostrar la dirección vieja.
-- **Verificación por DNS vs. etiqueta:** con dominio propio conviene la propiedad "Dominio" (DNS), que cubre `www` y `http/https`. Si Matias prefiere la etiqueta HTML, va en el `<head>` y se agrega un chequeo.
+- **Verificación por DNS vs. etiqueta:** propuesta: propiedad "Dominio" por **DNS** (registro TXT en IONOS), que cubre `www` y `http/https` y no toca el código. Si Matias prefiere la etiqueta HTML, va en el `<head>` y se agrega un chequeo.
 
 ## Criterios de aceptación
 | CA | Dado / cuando / entonces | Se verifica con |
 | --- | --- | --- |
-| CA-20.1 | Dado el repo, entonces existe `CNAME` con exactamente el dominio de RN-20.1 | `npm run check` |
+| CA-20.1 | Dado el repo, entonces existe `CNAME` con exactamente `hefestowebs.com` | `npm run check` |
 | CA-20.2 | Dado `index.html`, entonces `canonical`, `og:url`, `og:image`, `twitter:image` y todas las `url`/`image` del JSON-LD usan el dominio nuevo y ninguna apunta a `github.io` | `npm run check` |
 | CA-20.3 | Dado `sitemap.xml`, entonces su `<loc>` es la raíz del dominio nuevo y la fecha `lastmod` es la del cambio | `npm run check` |
-| CA-20.4 | Dado `robots.txt`, entonces permite rastrear todo y tiene `Sitemap: https://DOMINIO/sitemap.xml` | `npm run check` |
+| CA-20.4 | Dado `robots.txt`, entonces permite rastrear todo y tiene `Sitemap: https://hefestowebs.com/sitemap.xml` | `npm run check` |
 | CA-20.5 | Dado `index.html`, entonces siguen el `action` de Formspree, los campos `nombre`, `contacto` y `proyecto` y el snippet de PostHog | `npm run check` |
-| CA-20.6 | Dado el dominio ya activo, cuando abro `https://DOMINIO/`, entonces carga con HTTPS y `http://` y `www` redirigen a esa única dirección | Checklist |
+| CA-20.6 | Dado el dominio ya activo, cuando abro `https://hefestowebs.com/`, entonces carga con HTTPS y `http://` y `www` redirigen a esa única dirección | Checklist |
 | CA-20.7 | Dado Search Console, entonces la propiedad está verificada y el sitemap figura como enviado sin errores | Checklist |
 | CA-20.8 | Dado Inspección de URL, entonces la página principal figura como "En Google" tras solicitar la indexación | Checklist |
 | CA-20.9 | Dada una búsqueda de "Hefesto Webs" en Google, entonces la página aparece (puede tardar días o semanas) | Checklist |
@@ -51,9 +51,11 @@ Cuando el dominio propio esté activo, dejar el sitio listo para que Google lo e
 5. Opcional, aparte de esta historia: perfil de Google Business y enlazar el dominio desde el Instagram.
 
 ## Preguntas abiertas
-- ¿Cuál es el dominio exacto que compraste? (CA-20.1 a CA-20.4 dependen de eso).
-- ¿Versión oficial con `www` o sin `www`?
-- ¿Verificás Search Console por DNS (recomendado) o por etiqueta HTML?
+- Resuelta: el dominio oficial es `hefestowebs.com`.
+- Propuesta a confirmar: versión **sin www**.
+- Propuesta a confirmar: Search Console por **DNS**.
+- A verificar por Matias en IONOS: si los otros 3 dominios se pueden redirigir al `.com` sin costo.
 
 ## Historial
 - 2026-12-15: creada como borrador, a partir de la consulta sobre cómo aparecer en Google. El sitio ya tenía `title`, `description`, `canonical`, Open Graph, JSON-LD y `sitemap.xml` con la dirección de `github.io`.
+- 2026-12-15: Matias eligió `hefestowebs.com` como dominio oficial (compró también `.info`, `.store` y `.org` en IONOS, todavía sin entregar). Se propone sin www y verificación por DNS.
