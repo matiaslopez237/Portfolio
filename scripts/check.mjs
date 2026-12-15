@@ -833,6 +833,69 @@ const chequeos = [
     ca: 'CA-16.12', desc: 'Martillazo al logo: al entrar el cierre el logo viaja a su lugar y nunca se ven dos logos',
     run: () => logosDeReels((r, l) => [l.cuadrosDosLogos === 0 ? null : `${l.cuadrosDosLogos} cuadros con dos logos`]),
   },
+
+  // ── HU-20: Aparecer en Google con el dominio propio (hefestowebs.com, sin www) ──
+  {
+    ca: 'CA-20.1', desc: 'CNAME con exactamente hefestowebs.com',
+    run: () => {
+      const c = leerOpcional('CNAME'); if (c === null) throw new Error('falta el archivo CNAME');
+      if (c.trim() !== 'hefestowebs.com') throw new Error(`dice "${c.trim()}"`);
+      return true;
+    },
+  },
+  {
+    ca: 'CA-20.2', desc: 'index.html: canonical, og:url, og:image, twitter:image y JSON-LD en hefestowebs.com, ninguno en github.io',
+    run: () => {
+      const html = leer('index.html');
+      const meta = (re) => (html.match(re) ?? [])[1];
+      const dir = {
+        canonical: meta(/<link rel="canonical" href="([^"]+)"/),
+        'og:url': meta(/<meta property="og:url" content="([^"]+)"/),
+        'og:image': meta(/<meta property="og:image" content="([^"]+)"/),
+        'twitter:image': meta(/<meta name="twitter:image" content="([^"]+)"/),
+      };
+      const malas = Object.entries(dir).filter(([, v]) => !v || !v.startsWith('https://hefestowebs.com/')).map(([k]) => k);
+      const ld = (html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) ?? [])[1] ?? '';
+      const ldMal = (ld.match(/"(?:url|image|@id)":\s*"[^"]+"/g) ?? []).filter(l => !l.includes('https://hefestowebs.com/'));
+      const viejas = (html.match(/github\.io/g) ?? []).length;
+      if (malas.length || ldMal.length || viejas) throw new Error(`mal: ${malas.join(', ') || '—'} · JSON-LD: ${ldMal.length} · menciones de github.io: ${viejas}`);
+      return true;
+    },
+  },
+  {
+    ca: 'CA-20.3', desc: 'sitemap.xml: <loc> es https://hefestowebs.com/ y lastmod es 2026-12-15 o posterior',
+    run: () => {
+      const xml = leer('sitemap.xml');
+      const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+      if (locs.length !== 1 || locs[0] !== 'https://hefestowebs.com/') throw new Error(`<loc>: ${locs.join(', ') || 'ninguno'}`);
+      const fecha = (xml.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/) ?? [])[1];
+      if (!fecha || fecha < '2026-12-15') throw new Error(`lastmod: ${fecha ?? 'falta'} (debe ser 2026-12-15 o posterior)`);
+      return true;
+    },
+  },
+  {
+    ca: 'CA-20.4', desc: 'robots.txt permite rastrear todo y apunta al sitemap de hefestowebs.com',
+    run: () => {
+      const r = leerOpcional('robots.txt'); if (r === null) throw new Error('falta robots.txt');
+      if (!/^User-agent:\s*\*\s*$/mi.test(r)) throw new Error('falta "User-agent: *"');
+      if (/^Disallow:\s*\S/mi.test(r)) throw new Error('hay un Disallow que bloquea páginas');
+      if (!/^Sitemap:\s*https:\/\/hefestowebs\.com\/sitemap\.xml\s*$/mi.test(r)) throw new Error('falta "Sitemap: https://hefestowebs.com/sitemap.xml"');
+      return true;
+    },
+  },
+  {
+    ca: 'CA-20.5', desc: 'Siguen el action de Formspree, los campos nombre, contacto y proyecto y el snippet de PostHog',
+    run: () => {
+      const html = leer('index.html');
+      const faltan = [
+        html.includes('action="https://formspree.io/f/xojbrbwd"') ? null : 'action de Formspree',
+        ...['nombre', 'contacto', 'proyecto'].map(n => new RegExp(`name="${n}"`).test(html) ? null : `campo ${n}`),
+        /posthog\.init\('phc_/.test(html) ? null : 'snippet de PostHog',
+      ].filter(Boolean);
+      if (faltan.length) throw new Error('faltan: ' + faltan.join(', '));
+      return true;
+    },
+  },
 ];
 
 // Reels v5 con martillazo al logo (una línea con "accion": "martillo" que dice "Hefesto"): revisa su logo.json
