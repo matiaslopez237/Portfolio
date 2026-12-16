@@ -151,8 +151,18 @@ Historia → Spec → Criterio → Cómo se verifica → Estado. Generada con la
 | HU-19 | CA-19.4 | Escenario BDD + test (node) | ✓ | `subtitulos.json` (datoDesde, cierre) |
 | HU-19 | CA-19.5 | Escenario BDD | ✓ | `brand/instagram/textos.md` (línea "Fuente:") |
 | HU-19 | CA-19.6 | Checklist (firma Matias) | pendiente | `R9` a `R11` |
+| HU-20 | CA-20.1 | Chequeo `scripts/check.mjs` | ✓ | `npm run check` · `CNAME` |
+| HU-20 | CA-20.2 | Chequeo `scripts/check.mjs` | ✓ | `npm run check` · `index.html` (canonical, Open Graph, JSON-LD) |
+| HU-20 | CA-20.3 | Chequeo `scripts/check.mjs` | ✓ | `npm run check` · `sitemap.xml` |
+| HU-20 | CA-20.4 | Chequeo `scripts/check.mjs` | ✓ | `npm run check` · `robots.txt` |
+| HU-20 | CA-20.5 | Chequeo `scripts/check.mjs` | ✓ | `npm run check` · Formspree y PostHog intactos |
+| HU-20 | CA-20.6 | Checklist (firma Matias) | pendiente | `https://hefestowebs.com/` (HTTPS verificado el 2026-12-16; falta la firma) |
+| HU-20 | CA-20.7 | Checklist (firma Matias) | pendiente | Search Console |
+| HU-20 | CA-20.8 | Checklist (firma Matias) | pendiente | Inspección de URL |
+| HU-20 | CA-20.9 | Checklist (firma Matias) | pendiente | Búsqueda "Hefesto Webs" |
 
 ## Huecos
+- HU-20: faltan las firmas de CA-20.6 a CA-20.9 (Search Console y aparecer en Google). Commits [RED] 54fb032 → [GREEN] 48a8cf5. Pendiente integrar a `main` para que Google vea las direcciones nuevas.
 - HU-19: falta firmar CA-19.6. Commits [RED] 992863a → [GREEN] (este). Sin programar.
 - HU-17: faltan las firmas de CA-17.6 y CA-17.7. El R4 cambió a 3 errores nuevos (el original repetía el R1 y el C2). Commits [RED] 56b0558 → [GREEN] (este). Los reels no están programados: las filas "Reel por hacer" pasan a "Reel" con el OK de Matias.
 - HU-16: falta CA-16.8 (checklist, se firma al ver el R3 con el muñeco v5). Verificación liviana por decisión de Matias (tests de node y chequeos, sin BDD ni RED/GREEN). El P16 (prueba con la voz del R2) se sacó: el R2 pasó al v5.
