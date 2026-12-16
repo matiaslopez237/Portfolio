@@ -844,7 +844,7 @@ const chequeos = [
     },
   },
   {
-    ca: 'CA-20.2', desc: 'index.html: canonical, og:url, og:image, twitter:image y JSON-LD en hefestowebs.com, ninguno en github.io',
+    ca: 'CA-20.2', desc: 'index.html: canonical, og:url, og:image, twitter:image y JSON-LD en hefestowebs.com, ninguno en github.io/Portfolio',
     run: () => {
       const html = leer('index.html');
       const meta = (re) => (html.match(re) ?? [])[1];
@@ -857,8 +857,8 @@ const chequeos = [
       const malas = Object.entries(dir).filter(([, v]) => !v || !v.startsWith('https://hefestowebs.com/')).map(([k]) => k);
       const ld = (html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) ?? [])[1] ?? '';
       const ldMal = (ld.match(/"(?:url|image|@id)":\s*"[^"]+"/g) ?? []).filter(l => !l.includes('https://hefestowebs.com/'));
-      const viejas = (html.match(/github\.io/g) ?? []).length;
-      if (malas.length || ldMal.length || viejas) throw new Error(`mal: ${malas.join(', ') || '—'} · JSON-LD: ${ldMal.length} · menciones de github.io: ${viejas}`);
+      const viejas = (html.match(/github\.io\/Portfolio/g) ?? []).length;
+      if (malas.length || ldMal.length || viejas) throw new Error(`mal: ${malas.join(', ') || '—'} · JSON-LD: ${ldMal.length} · menciones de github.io/Portfolio: ${viejas}`);
       return true;
     },
   },

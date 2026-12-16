@@ -28,7 +28,7 @@ Cuando el dominio propio esté activo, dejar el sitio listo para que Google lo e
 | CA | Dado / cuando / entonces | Se verifica con |
 | --- | --- | --- |
 | CA-20.1 | Dado el repo, entonces existe `CNAME` con exactamente `hefestowebs.com` | `npm run check` |
-| CA-20.2 | Dado `index.html`, entonces `canonical`, `og:url`, `og:image`, `twitter:image` y todas las `url`/`image` del JSON-LD usan el dominio nuevo y ninguna apunta a `github.io` | `npm run check` |
+| CA-20.2 | Dado `index.html`, entonces `canonical`, `og:url`, `og:image`, `twitter:image` y todas las `url`/`image` del JSON-LD usan el dominio nuevo y ninguna apunta a la dirección vieja del portfolio (`github.io/Portfolio`; el link al proyecto Bacssa en `github.io/Bacssa` es de otro sitio y se queda) | `npm run check` |
 | CA-20.3 | Dado `sitemap.xml`, entonces su `<loc>` es la raíz del dominio nuevo y la fecha `lastmod` es la del cambio | `npm run check` |
 | CA-20.4 | Dado `robots.txt`, entonces permite rastrear todo y tiene `Sitemap: https://hefestowebs.com/sitemap.xml` | `npm run check` |
 | CA-20.5 | Dado `index.html`, entonces siguen el `action` de Formspree, los campos `nombre`, `contacto` y `proyecto` y el snippet de PostHog | `npm run check` |
@@ -60,3 +60,4 @@ Cuando el dominio propio esté activo, dejar el sitio listo para que Google lo e
 - 2026-12-15: creada como borrador, a partir de la consulta sobre cómo aparecer en Google. El sitio ya tenía `title`, `description`, `canonical`, Open Graph, JSON-LD y `sitemap.xml` con la dirección de `github.io`.
 - 2026-12-15: Matias eligió `hefestowebs.com` como dominio oficial (compró también `.info`, `.store` y `.org` en IONOS, todavía sin entregar). Se propone sin www y verificación por DNS.
 - 2026-12-15: Matias confirmó sin www y verificación por DNS, y aprobó la spec.
+- 2026-12-16: el dominio abre con HTTPS (DNS verificado en GitHub Pages). CA-20.2 acotado a `github.io/Portfolio`: el proyecto Bacssa vive en otro `github.io` y no se toca.
