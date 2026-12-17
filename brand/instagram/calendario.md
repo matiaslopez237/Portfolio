@@ -77,7 +77,7 @@
 | Fecha | Día | Formato | Pieza | Idea |
 | --- | --- | --- | --- | --- |
 | 2026-12-28 | Lunes | Carrusel | Carrusel C6 · Plan Landing Page | Oferta · Laura · Escribe (reprogramado: no salió el 30/11, DEF-09) |
-| 2026-12-30 | Miércoles | Carrusel por hacer | Carrusel C11 · Caso tienda con panel (se rehace con capturas nuevas de la tienda) | Se cambia a "Carrusel" cuando las imágenes y el texto estén aprobados |
+| 2026-12-30 | Miércoles | Carrusel por hacer | Carrusel C13 · Proyecto de muestra: Café (reemplaza al C11, que se descartó: su tienda no llegó a usarse) | Se cambia a "Carrusel" cuando Matias apruebe las imágenes y el texto |
 
 ## Para los carruseles nuevos (C13 en adelante)
 Se agregan a `contenido.json` › `carruseles` y a `textos.md` con el mismo formato, se corre `node brand/instagram/generar.mjs --solo=carruseles` y se suma la fila "Carrusel" acá.

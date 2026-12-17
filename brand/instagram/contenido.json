@@ -690,6 +690,53 @@
           "tipo": "cta"
         }
       ]
+    },
+    {
+      "id": "C13",
+      "tipo": "caso",
+      "titulo": "Proyecto de muestra: Café",
+      "pilar": "Trabajos",
+      "persona": "Martín",
+      "etapa": "Compara",
+      "slides": [
+        {
+          "tipo": "portada",
+          "etiqueta": "Proyecto de muestra",
+          "titulo": "Una página para tu *café*",
+          "subtitulo": "Coffea: un ejemplo armado para mostrar lo que se puede.",
+          "imagenCel": "cafe-mobile.jpg"
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Qué *tiene*",
+          "items": [
+            "Menú de café y panadería",
+            "Tienda con carrito",
+            "Ingreso de usuarios",
+            "Botón para pedir"
+          ]
+        },
+        {
+          "tipo": "equipo",
+          "titulo": "En la compu y en el *celular*",
+          "texto": "Un mismo diseño, adaptado a cada pantalla.",
+          "imagen": "cafe-desktop.jpg",
+          "imagenCel": "cafe-mobile.jpg"
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Es un *ejemplo*",
+          "texto": "No es de un cliente: lo armé de muestra para mostrar lo que se puede hacer para un local gastronómico."
+        },
+        {
+          "tipo": "idea",
+          "titulo": "¿Tenés un *café*, bar o restaurante?",
+          "texto": "Contame qué necesitás y te paso un presupuesto sin costo."
+        },
+        {
+          "tipo": "cta"
+        }
+      ]
     }
   ]
 }

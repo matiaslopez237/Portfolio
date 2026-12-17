@@ -336,6 +336,20 @@ La página de tu consultorio: 4 cosas que tus pacientes buscan.
 #consultorios #salud #profesionales #turnosonline #paginasweb
 ```
 
+## Carrusel C13 · Proyecto de muestra: Café
+
+```texto
+Una página para tu café: proyecto de muestra.
+
+Coffea es un ejemplo que armé para mostrar lo que se puede hacer para un local gastronómico: menú de café y panadería, tienda con carrito y botón para pedir, adaptado a la compu y al celular.
+
+No es de un cliente: es una muestra.
+
+¿Tenés un café, bar o restaurante? Escribime y te paso un presupuesto sin costo. 👉 Link en la bio.
+
+#gastronomia #cafeterias #restaurantes #paginasweb #webamedida
+```
+
 ## Reels (HU-15)
 
 Texto de cada reel, con el mismo formato. La palabra clave para buscadores va en la primera línea (skill instagram-seo-caption-generator).
