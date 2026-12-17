@@ -1,15 +1,18 @@
 # Publica en Instagram el post que toca hoy según brand/instagram/calendario.md (HU-10).
-# Corre cada hora de 12:00 a 20:00 de Argentina (15 a 23 UTC) y solo publica entre las 18:00 y las 23:00 (DEF-08):
-# GitHub atrasa las tareas programadas varias horas (DEF-01), así que alguna corrida cae dentro del horario,
-# la primera que lo hace publica y las demás no encuentran nada.
-# Si las dos se atrasan al día siguiente, igual publica lo pendiente de hasta 2 días antes (RN-10.8).
+# Solo publica entre las 18:00 y las 23:00 de Argentina (DEF-08). Corre cada 15 minutos de 19:07 a 22:52 de
+# Argentina (22:07 a 01:52 UTC), siempre fuera del minuto 0 (DEF-09): GitHub descarta o atrasa muchas tareas
+# programadas, sobre todo las de la hora en punto, y con una corrida por hora quedaba 1 o 2 por día, de madrugada,
+# fuera del horario. Con más intentos dentro de la ventana alguna se ejecuta; la primera que publica registra
+# el post y las demás no encuentran nada.
+# Si todas fallan, al día siguiente igual publica lo pendiente de hasta 2 días antes (RN-10.8).
 # También se puede lanzar a mano desde GitHub › Actions › "Publicar en Instagram" › Run workflow.
 # Necesita dos secrets (GitHub › Settings › Secrets and variables › Actions): IG_USER_ID e IG_ACCESS_TOKEN.
 name: Publicar en Instagram
 
 on:
   schedule:
-    - cron: '0 15-23 * * *'
+    - cron: '7,22,37,52 22-23 * * *'
+    - cron: '7,22,37,52 0-1 * * *'
   workflow_dispatch:
     inputs:
       fecha:

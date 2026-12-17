@@ -75,6 +75,7 @@ Historia → Spec → Criterio → Cómo se verifica → Estado. Generada con la
 | HU-10 · DEF-02 | CA-10.4 | Test (TDD) + chequeo CA-14.4 | ✓ | `validarTexto` (máx. 5 hashtags) · carruseles recortados a 5 · commits [RED] e89e032 → [GREEN] `fix(DEF-02)` |
 | HU-10 · DEF-07 | CA-10.1 | Test (TDD) | ✓ | `elegirPublicaciones` y `leer` de `check.mjs` pasan CRLF a LF (en Windows, con core.autocrlf, el lector no encontraba ningún texto) · commits [RED] d9c7809 → [GREEN] `fix(DEF-07)` |
 | HU-10 · DEF-08 | CA-10.10 | Test (TDD) | ✓ | `enHorario` en `publicar-instagram.mjs` (solo de 18 a 23 de Argentina) · workflow cada hora de 15 a 23 UTC (CA-10.6) · commits [RED] b8c220b → [GREEN] `fix(DEF-08)` |
+| HU-10 · DEF-09 | CA-10.6 | Chequeo `scripts/check.mjs` | ✓ | workflow cada 15 min de 19:07 a 22:52 de Argentina, fuera del minuto 0 (`.github/workflows/publicar-instagram.yml`) · commits [RED] 53ac0cb → [GREEN] `fix(DEF-09)`. Se perdieron C6, C9, R9 y R5 por corridas descartadas o atrasadas por GitHub |
 | HU-11 | CA-11.1 | Chequeo `scripts/check.mjs` | ✓ | `brand/instagram/estrategia/ (9 .md) + estrategia.html` |
 | HU-11 | CA-11.2 | Chequeo `scripts/check.mjs` | ✓ | `brand/instagram/estrategia/personas.md` |
 | HU-11 | CA-11.3 | Chequeo `scripts/check.mjs` | ✓ | `brand/instagram/estrategia/personas.md (fuentes)` |

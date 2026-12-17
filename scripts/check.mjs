@@ -400,11 +400,13 @@ const chequeos = [
 
   // ── HU-10: Publicación automática en Instagram ──
   {
-    ca: 'CA-10.6', desc: 'Workflow cada hora de 15:00 a 23:00 UTC (DEF-01, DEF-08), lanzable a mano, solo con los secrets IG_USER_ID e IG_ACCESS_TOKEN',
+    ca: 'CA-10.6', desc: 'Workflow cada 15 min de 19:07 a 22:52 de Argentina, fuera del minuto 0 (DEF-01, DEF-08, DEF-09), lanzable a mano, solo con los secrets IG_USER_ID e IG_ACCESS_TOKEN',
     run: () => {
       const w = leerOpcional('.github/workflows/publicar-instagram.yml'); if (!w) throw new Error('no existe .github/workflows/publicar-instagram.yml');
       const malos = [];
-      if (!/cron:\s*['"]0 15-23 \* \* \*['"]/.test(w)) malos.push('falta el cron "0 15-23 * * *" (cada hora de 12 a 20 de Argentina, DEF-08)');
+      const crones = [...w.matchAll(/cron:\s*['"]([^'"]+)['"]/g)].map(m => m[1]);
+      const esperados = ['7,22,37,52 22-23 * * *', '7,22,37,52 0-1 * * *'];
+      if (crones.join(' | ') !== esperados.join(' | ')) malos.push(`crons: ${crones.join(' | ') || 'ninguno'}; se esperan ${esperados.join(' | ')} (cada 15 min de 19:07 a 22:52 de Argentina, fuera del minuto 0, DEF-09)`);
       if (!/workflow_dispatch/.test(w)) malos.push('no se puede lanzar a mano (workflow_dispatch)');
       const secrets = [...new Set([...w.matchAll(/secrets\.([A-Z0-9_]+)/g)].map(m => m[1]))].sort();
       if (secrets.join() !== 'IG_ACCESS_TOKEN,IG_USER_ID') malos.push('secrets usados: ' + (secrets.join(', ') || 'ninguno'));
