@@ -58,10 +58,10 @@
 | 2026-12-15 | Martes | Historia | Encuesta sobre el tema del carrusel del lunes | Pilar oferta · etapa escribe |
 | 2026-12-16 | Miércoles | Reel | Reel R10 · ¿Sabías que? Kodak y la cámara digital | ¿Sabías que? (HU-19) · dato D3, Kodak |
 | 2026-12-17 | Jueves | Historia | Compartir el reel del miércoles + pregunta | Pilar oferta · etapa escribe |
-| 2026-12-18 | Viernes | Carrusel | Carrusel C11 · Caso tienda con panel | Trabajos · Diego · Compara |
+| 2026-12-18 | Viernes | Carrusel | Carrusel C9 · Caso Zenti | Trabajos · Diego · Compara (adelantado: no salió el 11/12, DEF-09; el C11 se rehace) |
 | 2026-12-19 | Sábado | Reel | Reel R6 · Lista gratis para revisar tu web | Regalo (HU-17) · comentá PÁGINA: Matias manda la lista por mensaje |
 | 2026-12-19 | Sábado | Historia | Historia con sticker de WhatsApp: "Consultame" | Pilar oferta · etapa escribe |
-| 2026-12-20 | Domingo | Reel | Reel R11 · ¿Sabías que? Blockbuster y Netflix | ¿Sabías que? (HU-19) · dato D4, Blockbuster |
+| 2026-12-20 | Domingo | Reel | Reel R9 · ¿Sabías que? Te juzgan por tu página | ¿Sabías que? (HU-19) · dato D5, Stanford (adelantado: no salió el 12/12, DEF-09; el R11 se rehace) |
 
 ## Semana 6
 
@@ -69,7 +69,7 @@
 | --- | --- | --- | --- | --- |
 | 2026-12-21 | Lunes | Carrusel | Carrusel C12 · La página de tu consultorio | Consejos · Laura · Descubre |
 | 2026-12-23 | Miércoles | Reel | Reel R3 · Así se pide turno | Caso real (HU-17) · el recorrido en quiropraxiacipolletti.com |
-| 2026-12-26 | Sábado | Reel | Reel R9 · ¿Sabías que? Te juzgan por tu página | ¿Sabías que? (HU-19) · dato D5, Stanford (reprogramado: no salió el 12/12, DEF-09) |
+| 2026-12-26 | Sábado | Reel por hacer | Reel R11 · ¿Sabías que? Blockbuster y Netflix (se rehace con un cierre que une el dato con Hefesto) | Se cambia a "Reel" cuando el video y su texto estén aprobados |
 | 2026-12-27 | Domingo | Reel | Reel R5 · Antes y después: Quiropraxia Cipolletti | Caso real (HU-17) · sin página / con página (reprogramado: no salió el 13/12, DEF-09) |
 
 ## Semana 7
@@ -77,7 +77,7 @@
 | Fecha | Día | Formato | Pieza | Idea |
 | --- | --- | --- | --- | --- |
 | 2026-12-28 | Lunes | Carrusel | Carrusel C6 · Plan Landing Page | Oferta · Laura · Escribe (reprogramado: no salió el 30/11, DEF-09) |
-| 2026-12-30 | Miércoles | Carrusel | Carrusel C9 · Caso Zenti | Trabajos · Diego · Compara (reprogramado: no salió el 11/12, DEF-09) |
+| 2026-12-30 | Miércoles | Carrusel por hacer | Carrusel C11 · Caso tienda con panel (se rehace con capturas nuevas de la tienda) | Se cambia a "Carrusel" cuando las imágenes y el texto estén aprobados |
 
 ## Para los carruseles nuevos (C13 en adelante)
 Se agregan a `contenido.json` › `carruseles` y a `textos.md` con el mismo formato, se corre `node brand/instagram/generar.mjs --solo=carruseles` y se suma la fila "Carrusel" acá.
