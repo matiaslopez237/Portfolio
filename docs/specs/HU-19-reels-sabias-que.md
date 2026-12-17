@@ -23,7 +23,7 @@
   - **el dato (hasta los 6 s):** el número o el hecho principal, grande, con una animación que lo muestre;
   - **puente:** una frase que lo conecte con el negocio de quien mira ("Si no querés que te pase con tu negocio…");
   - **cierre:** "Hefesto Webs · WhatsApp 260 466-1138" (o @hefestowebs);
-  - duración de **8 a 15 s**.
+  - duración de **8 a 30 s** (según la historia; subido de 15 s por pedido de Matias, 2026-12-17).
 - **RN-19.4 (animación 2D):** animación plana (formas simples, colores sólidos, movimientos suaves con rebote), con los colores de `brand/tokens.json`, las tipografías Archivo y Public Sans y el estilo Forja. Nada infantil ni recargado (PRODUCT.md › Personalidad). Gratis: se arma con el armador del proyecto (HTML, Playwright y ffmpeg).
 - **RN-19.5 (voz y texto):** los textos se leen sin sonido. La voz es opcional: si lleva, es la de Hefesto (Gemini) a x1,5 sin pausas largas (RN-17.9). Hefesto puede aparecer en el cierre, pero no es obligatorio.
 - **RN-19.6 (texto del reel):** igual que RN-17.7 (palabra clave en los primeros 125 caracteres, de 3 a 5 hashtags, pedido de guardar o mandar), más la línea "Fuente: …".
@@ -38,7 +38,7 @@
 | CA | Dado / cuando / entonces | Se verifica con |
 | --- | --- | --- |
 | CA-19.1 | Dada la lista de datos, entonces cada uno tiene fuente con link, el puente y si Matias lo aprobó | Escenario BDD |
-| CA-19.2 | Dado cada reel, entonces es un MP4 H.264 de 1080×1920, de 8 a 15 s y de menos de 20 MB | Escenario BDD |
+| CA-19.2 | Dado cada reel, entonces es un MP4 H.264 de 1080×1920, de 8 a 30 s y de menos de 20 MB | Escenario BDD |
 | CA-19.3 | Dado cada reel, entonces en el cuadro 0 ya se ve "¿Sabías que…?" y hay movimiento antes de los 0,5 s | Escenario BDD |
 | CA-19.4 | Dado cada reel, entonces el dato principal aparece antes de los 6 s y el último tramo muestra "Hefesto Webs" y el WhatsApp | Escenario BDD |
 | CA-19.5 | Dado el texto de cada reel en `textos.md`, entonces cumple RN-19.6 y su "Fuente:" es la de la lista | Escenario BDD |
