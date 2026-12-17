@@ -12,9 +12,9 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-export const BASE_IMAGENES = 'https://matiaslopez237.github.io/Portfolio/brand/instagram/posts/';
-export const BASE_CARRUSELES = 'https://matiaslopez237.github.io/Portfolio/brand/instagram/carruseles/';
-export const BASE_REELS = 'https://matiaslopez237.github.io/Portfolio/brand/instagram/reels/';
+export const BASE_IMAGENES = 'https://hefestowebs.com/brand/instagram/posts/';
+export const BASE_CARRUSELES = 'https://hefestowebs.com/brand/instagram/carruseles/';
+export const BASE_REELS = 'https://hefestowebs.com/brand/instagram/reels/';
 const LIMITE_TEXTO = 2200;
 const LIMITE_HASHTAGS = 5;   // Instagram lo bajó de 30 a 5 por publicación desde el 18-19/12/2025 (DEF-02)
 

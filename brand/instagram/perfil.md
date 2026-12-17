@@ -5,7 +5,7 @@ Para cargar al crear la cuenta. La foto de perfil es `brand/export/perfil-instag
 - **Nombre:** Hefesto Webs
 - **Usuario:** @hefestowebs *(a confirmar: si no está libre, probá `@hefesto.webs` o `@hefestowebs.ar` y avisame para cambiarlo en los textos)*
 - **Categoría:** Diseñador de sitios web
-- **Link:** matiaslopez237.github.io/Portfolio *(cuando esté el dominio, pasa a hefestowebs.com.ar, en la HU-06)*
+- **Link:** hefestowebs.com
 - **Botón de contacto:** WhatsApp, +54 9 260 466-1138 (HU-05)
 - **Tipo de cuenta:** Profesional › Empresa (da acceso a estadísticas y al botón de WhatsApp)
 
