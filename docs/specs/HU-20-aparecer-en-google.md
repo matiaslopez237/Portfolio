@@ -38,9 +38,9 @@ Cuando el dominio propio esté activo, dejar el sitio listo para que Google lo e
 | CA-20.9 | Dada una búsqueda de "Hefesto Webs" en Google, entonces la página aparece (puede tardar días o semanas) | Checklist |
 
 ## Checklist (lo firma Matias)
-- [ ] CA-20.6: HTTPS activo y una sola dirección — firmado:
-- [ ] CA-20.7: Search Console verificado y sitemap enviado — firmado:
-- [ ] CA-20.8: Indexación solicitada y aceptada — firmado:
+- [x] CA-20.6: HTTPS activo y una sola dirección — firmado: Matias, 2026-12-17
+- [x] CA-20.7: Search Console verificado y sitemap enviado — firmado: Matias, 2026-12-17 (sitemap `https://hefestowebs.com/sitemap.xml` en "Correcto", 1 página descubierta; queda una fila vieja con error de un envío equivocado, sin efecto)
+- [x] CA-20.8: Indexación solicitada y aceptada — firmado: Matias, 2026-12-17 (solicitud enviada; falta que Google indexe)
 - [ ] CA-20.9: Aparece al buscar "Hefesto Webs" — firmado:
 
 ## Pasos de Matias (no los hace Claude)
@@ -60,4 +60,5 @@ Cuando el dominio propio esté activo, dejar el sitio listo para que Google lo e
 - 2026-12-15: creada como borrador, a partir de la consulta sobre cómo aparecer en Google. El sitio ya tenía `title`, `description`, `canonical`, Open Graph, JSON-LD y `sitemap.xml` con la dirección de `github.io`.
 - 2026-12-15: Matias eligió `hefestowebs.com` como dominio oficial (compró también `.info`, `.store` y `.org` en IONOS, todavía sin entregar). Se propone sin www y verificación por DNS.
 - 2026-12-15: Matias confirmó sin www y verificación por DNS, y aprobó la spec.
+- 2026-12-17: Matias firmó CA-20.6, CA-20.7 y CA-20.8. Search Console verificó el dominio con la conexión automática de IONOS (sin cargar el TXT a mano). Queda CA-20.9, a la espera de que Google indexe.
 - 2026-12-16: el dominio abre con HTTPS (DNS verificado en GitHub Pages). CA-20.2 acotado a `github.io/Portfolio`: el proyecto Bacssa vive en otro `github.io` y no se toca.
