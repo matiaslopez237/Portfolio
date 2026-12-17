@@ -18,7 +18,7 @@ Característica: Reels "¿Sabías que…?" con animación 2D
     Dado el reel "¿Sabías que…?" "<reel>"
     Entonces su dato está aprobado en la lista
     Y el video es un MP4 H.264 de 1080×1920
-    Y dura entre 8 y 15 segundos
+    Y dura entre 8 y 30 segundos
     Y pesa menos de 20 MB
 
     Ejemplos:

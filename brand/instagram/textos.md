@@ -485,11 +485,11 @@ Fuente: National Inventors Hall of Fame (Steve Sasson, inventor de la cámara di
 ```texto
 Página web y negocios: en el año 2000, Blockbuster pudo comprar Netflix por 50 millones de dólares… y dijo que no.
 
-Hoy Blockbuster casi no existe. No te quedes afuera de internet.
+Años después, Blockbuster pasó de 9.000 tiendas a una sola. Tu negocio también tiene que estar en internet: no te quedes afuera.
 
 En Hefesto Webs forjamos tu página a medida. Escribime por WhatsApp al 260 466-1138 (link en la bio). Mandáselo a alguien que diga "yo no necesito página".
 
-Fuente: Marc Randolph, cofundador de Netflix, en su libro "That Will Never Work" (2019); chequeo de Newsweek.
+Fuente: Marc Randolph, cofundador de Netflix, en su libro "That Will Never Work" (2019); chequeo de Newsweek y nota de Fortune (2023).
 
 #paginaweb #emprendedores #negocioslocales #netflix
 ```
