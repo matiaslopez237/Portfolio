@@ -485,7 +485,7 @@ Fuente: National Inventors Hall of Fame (Steve Sasson, inventor de la cámara di
 ```texto
 Página web y negocios: en el año 2000, Blockbuster pudo comprar Netflix por 50 millones de dólares… y dijo que no.
 
-Hoy Blockbuster casi no existe. No te quedes afuera de internet.
+Blockbuster no apostó por lo nuevo y hoy casi no existe. Que no te pase: tené tu negocio digital.
 
 En Hefesto Webs forjamos tu página a medida. Escribime por WhatsApp al 260 466-1138 (link en la bio). Mandáselo a alguien que diga "yo no necesito página".
 
