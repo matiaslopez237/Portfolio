@@ -89,4 +89,5 @@ Ninguna.
 - 2026-11-20: Matias respondió las preguntas: R5 con Bacssa (o Quiropraxia sin/con página), verificación con BDD + TDD y publicación normal, sin reels de prueba.
 - 2026-11-20: el R4 cambia a 3 errores nuevos (el original repetía el tema del R1 y del C2). La primera línea del R5 pasa a "Antes, todo por WhatsApp." para terminar antes de los 3 s.
 - 2026-11-20: el cierre de R1 a R5 pasa de "te la forjamos a medida" a "forjamos tu página a medida" (pedido de Matias). Duración máxima: 22 s (RN-17.2); R1 y R2, 27 s (RN-15.5).
+- 2026-12-17: Matias confirmó que lo del R5 es verdad: Quiropraxia Cipolletti atendía "más que nada con WhatsApp" antes de tener página. Ojo: dijo "más que nada", y el texto de la publicación dice "solo por Instagram y WhatsApp" (más fuerte). Pendiente de decidir si se suaviza antes de que salga el 27/12. El R5 se reprogramó para el 27/12 (no salió el 13/12, DEF-09).
 - 2026-11-26: datos de Buzzfy del R4 (182 cuentas, 79 % lo pasa de largo, 4,2 s de vista promedio). Nueva RN-17.10: arranque con golpe en R3, R5 y R6.

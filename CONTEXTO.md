@@ -14,22 +14,23 @@ Este archivo junta lo que estaba en la memoria de Claude y en las notas locales,
 9. **Publicación automática:** no hay que hacer nada. Los secrets `IG_USER_ID` e `IG_ACCESS_TOKEN` están en GitHub › Settings › Secrets y el workflow corre en GitHub.
 10. **Opcional:** earshot (para escuchar audio; `~/herramientas/earshot` con su propio Python). Solo hace falta si se trabaja el sonido de los reels.
 
-## Dónde quedó todo (2026-12-11)
-- **Sitio:** publicado en GitHub Pages con la marca Hefesto Webs (HU-01 a HU-13).
-- **Instagram @hefestowebs:** publicación automática desde `brand/instagram/calendario.md` (HU-10). Publicados hasta hoy: C1 a C5, C7, C8, R1, R2 y R4.
-- **Programados** (salen solos entre las 18 y las 23 de Argentina): C9 (vie 11/12), R9 (sáb 12/12), R5 (dom 13/12), C10 (lun 14/12), R10 (mié 16/12), C11 (vie 18/12), R6 (sáb 19/12), R11 (dom 20/12), C12 (lun 21/12) y R3 (mié 23/12).
+## Dónde quedó todo (actualizado 2026-12-17; el resto de esta sección es del 11/12)
+- **Sitio:** publicado en GitHub Pages con la marca Hefesto Webs (HU-01 a HU-13), en el dominio propio `https://hefestowebs.com` (HU-20; sin www, DNS en IONOS, verificado en Search Console). Falta CA-20.9: que Google lo muestre al buscar "Hefesto Webs".
+- **Instagram @hefestowebs:** publicación automática desde `brand/instagram/calendario.md` (HU-10). Publicados hasta hoy: C1 a C5, C7, C8, C10, R1, R2, R4 y R10.
+- **Cómo se programa:** una fila por fecha en `calendario.md` (formato "Carrusel" o "Reel" y la pieza). El texto sale de `textos.md`, las imágenes de `carruseles/Cn/` y los videos de `reels/Rn/Rn.mp4`; lo ya subido queda en `publicados.json`. Reprogramar es cambiar la fecha de la fila. Se puede probar sin publicar con `node scripts/publicar-instagram.mjs --prueba --fecha=AAAA-MM-DD`.
+- **Programados** (salen solos entre las 19:07 y las 22:52 de Argentina; el flujo corre cada 15 min en ese horario, DEF-09): C9 (vie 18/12), R6 (sáb 19/12), R9 (dom 20/12), C12 (lun 21/12), R3 (mié 23/12), R5 (dom 27/12) y C6 (lun 28/12). C6, C9, R9 y R5 no salieron en sus fechas originales (30/11, 11/12, 12/12 y 13/12) y se reprogramaron el 17/12. **Se rehacen** (Matias no los aprobó): **C11** (sus capturas muestran una página de servicios de estética y no la tienda ni el panel que promete el texto; hacen falta capturas nuevas de la tienda: grilla de productos, ficha y panel; lugar reservado el mié 30/12) y **R11** (falta que el cierre una el dato de Blockbuster con Hefesto: "No apostó por lo nuevo y hoy casi no existe. Que no te pase. Tené tu negocio digital. En Hefesto Webs forjamos tu página a medida."; el video se vuelve a armar con la voz de Gemini; lugar reservado el sáb 26/12; la HU-19 pide de 8 a 15 s). Esos lugares están como "por hacer" en el calendario y no publican nada.
 - **Reels:**
   - Hefesto (muñeco animado): HU-15, HU-16 y HU-17. Voz Gemini (voz Algenib) a x1,5, sin pausas largas, con arranque con golpe. Se arman con `node brand/instagram/reels/render.mjs Rn`.
   - "¿Sabías que…?" con animación 2D (HU-19): R9, R10 y R11. Los datos con fuente están en `brand/instagram/datos/datos.md` (D1, D2, D6 y D7 guardados para más adelante).
   - Video de tensión tipo cámara de seguridad (HU-18): **en pausa**. Las webs de video con IA no dejaron generar gratis. Los prompts están en `brand/instagram/caidas/prompts.md`.
 
 ## Pendientes
-1. **DEF-09 (sin arreglar):** el carrusel **C6** (30/11) nunca salió. Entre el 30/11 y el 2/12 GitHub corrió el workflow solo 2 veces, las dos fuera del horario de 18 a 23, y el publicador solo recupera lo atrasado de hasta 2 días. Opciones: publicar el C6 a mano en un hueco, que lo atrasado espere más días, o disparar el workflow desde algo externo a la hora justa.
+1. **DEF-09 (arreglado el 2026-12-17, a vigilar):** GitHub descartaba o atrasaba la mayoría de las corridas programadas (1 o 2 de 9 por día, de madrugada) y se perdieron C6, C9, R9 y R5. Ahora el flujo corre cada 15 min de 19:07 a 22:52, fuera del minuto 0. No garantiza el 100 %: si vuelve a fallar, la opción es un disparador externo a la hora justa (necesita un token de Matias en un servicio de terceros). Revisar en GitHub › Actions que haya varias corridas por noche y que C11 (vie 18/12) salga.
 2. **R6 (sáb 19/12), "Comentá PÁGINA":** a quien comente, Matias le manda a mano `brand/instagram/recursos/lista-revisa-tu-web.png` por mensaje privado.
 3. **Medir cada reel a las 48 h** con Buzzfy (`ig_reel_checkup`): cuántos lo pasan de largo, cuánto lo miran, compartidos, guardados y clics. No medir por los "me gusta": los seguidores son casi todos conocidos de Matias.
-4. **Después del 23/12 no hay reels programados.** Objetivo: 3 por semana (miércoles, sábado y domingo), intercalando Hefesto y "¿Sabías que…?".
+4. **Después del 27/12 no hay reels programados.** Objetivo: 3 por semana (miércoles, sábado y domingo), intercalando Hefesto y "¿Sabías que…?".
 5. **Firmas pendientes de Matias:** CA-16.8, CA-17.6, CA-17.7, CA-19.6 (ver las specs), y las viejas: CA-02.7 (dominio), CA-08.7, CA-09.5, CA-10.8 y CA-11.9.
-6. **Más adelante:** probar VoiceStudio (github debpalash/VoiceStudio) como voz local de Hefesto; mejoras de animación 3 a 8 de la HU-16 (opcionales); borrar 3 borradores de Business Suite (con OK); comprar el dominio (HU-02).
+6. **Más adelante:** probar VoiceStudio (github debpalash/VoiceStudio) como voz local de Hefesto; mejoras de animación 3 a 8 de la HU-16 (opcionales); borrar 3 borradores de Business Suite (con OK); cambiar a mano el link del perfil de Instagram y el de WhatsApp Business a `hefestowebs.com`; ver si IONOS deja redirigir `.info`, `.org` y `.store` al `.com`.
 
 ## Datos y decisiones que conviene recordar
 - **Números de Buzzfy (2026-11-26):** el R4 llegó a 182 cuentas, pero el 79 % lo pasó de largo (lo normal es 57 %) y lo miraron 4,2 s en promedio. El R2 salió a las 00:56 y llegó a 22 cuentas: de ahí salió el arreglo del horario (DEF-08). El carrusel de Quiropraxia (C1) trajo 11 seguidores: los casos reales con la página en el celular son lo que más rinde. La prueba gratis de Buzzfy vencía el 24/11.
