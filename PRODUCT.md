@@ -26,7 +26,7 @@ Una persona (no una agencia) que diseña **y** programa: desde una landing simpl
 - El visitante suele entrar desde el celular, con un link de WhatsApp o de un anuncio de WhatsApp Business.
 - Decide comparando los proyectos que ve y los precios "desde".
 - La venta se cierra en una conversación de WhatsApp (+54 9 260 466-1138, `https://wa.me/5492604661138`, número de Hefesto Webs desde el 2026-11-08).
-- Publicado en GitHub Pages (`matiaslopez237.github.io/Portfolio`).
+- Publicado en GitHub Pages, con dominio propio: `https://hefestowebs.com` (sin www; `www` redirige).
 
 ## Capabilities and Constraints
 
@@ -76,7 +76,7 @@ Brief de la marca del estudio (HU-01, `docs/specs/HU-01-brief-de-marca.md`). Bas
 ### Canales
 - **Instagram** de la marca (nuevo): vidriera de trabajos y punto de contacto.
 - **WhatsApp Business** con un **número aparte** del personal: donde se cierra la venta. El número se carga en HU-05.
-- **Portfolio** (`matiaslopez237.github.io/Portfolio`, o un dominio propio si se compra): pasa a ser la web de la marca en HU-06.
+- **Portfolio** (`https://hefestowebs.com`; antes `matiaslopez237.github.io/Portfolio`, que ahora redirige): pasa a ser la web de la marca en HU-06.
 
 ### Pistas para nombre y estilo
 - **Nombre (HU-02):** una palabra, fácil de decir por teléfono y de escribir sin errores, sin referencias locales (el alcance es todo el país) y que funcione en español. Que se pueda conseguir el @ de Instagram y el dominio `.com.ar`.

@@ -1,6 +1,6 @@
 # Portfolio · Matias Lopez
 
-Portfolio y página de venta de páginas web (sitio estático: `index.html` + `style.css`), publicado en GitHub Pages (`matiaslopez237.github.io/Portfolio`). Contexto del producto en `PRODUCT.md`.
+Portfolio y página de venta de páginas web (sitio estático: `index.html` + `style.css`), publicado en GitHub Pages con dominio propio (`https://hefestowebs.com`). Contexto del producto en `PRODUCT.md`.
 
 **Forma de trabajo:** modo **liviano** (SDD + verificación por criterios; BDD y TDD solo en las historias con código). Guía: `docs/METODOLOGIA.md`.
 
