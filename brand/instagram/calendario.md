@@ -33,7 +33,6 @@
 
 | Fecha | Día | Formato | Pieza | Idea |
 | --- | --- | --- | --- | --- |
-| 2026-11-30 | Lunes | Carrusel | Carrusel C6 · Plan Landing Page | Oferta · Laura · Escribe |
 | 2026-12-01 | Martes | Historia | Encuesta sobre el tema del carrusel del lunes | Pilar oferta · etapa escribe |
 | 2026-12-02 | Miércoles | Reel por hacer | Lugar para un reel nuevo (R2 en adelante) | Se cambia a "Reel" cuando el video y su texto estén aprobados |
 | 2026-12-03 | Jueves | Historia | Compartir el reel del miércoles + pregunta | Pilar oferta · etapa escribe |
@@ -49,10 +48,7 @@
 | 2026-12-08 | Martes | Historia | Encuesta sobre el tema del carrusel del lunes | Pilar oferta · etapa escribe |
 | 2026-12-09 | Miércoles | Reel por hacer | Lugar para un reel nuevo (R2 en adelante) | Se cambia a "Reel" cuando el video y su texto estén aprobados |
 | 2026-12-10 | Jueves | Historia | Compartir el reel del miércoles + pregunta | Pilar oferta · etapa escribe |
-| 2026-12-11 | Viernes | Carrusel | Carrusel C9 · Caso Zenti | Trabajos · Diego · Compara |
-| 2026-12-12 | Sábado | Reel | Reel R9 · ¿Sabías que? Te juzgan por tu página | ¿Sabías que? (HU-19) · dato D5, Stanford |
 | 2026-12-12 | Sábado | Historia | Historia con sticker de WhatsApp: "Consultame" | Pilar oferta · etapa escribe |
-| 2026-12-13 | Domingo | Reel | Reel R5 · Antes y después: Quiropraxia Cipolletti | Caso real (HU-17) · sin página / con página |
 
 ## Semana 5
 
@@ -73,6 +69,15 @@
 | --- | --- | --- | --- | --- |
 | 2026-12-21 | Lunes | Carrusel | Carrusel C12 · La página de tu consultorio | Consejos · Laura · Descubre |
 | 2026-12-23 | Miércoles | Reel | Reel R3 · Así se pide turno | Caso real (HU-17) · el recorrido en quiropraxiacipolletti.com |
+| 2026-12-26 | Sábado | Reel | Reel R9 · ¿Sabías que? Te juzgan por tu página | ¿Sabías que? (HU-19) · dato D5, Stanford (reprogramado: no salió el 12/12, DEF-09) |
+| 2026-12-27 | Domingo | Reel | Reel R5 · Antes y después: Quiropraxia Cipolletti | Caso real (HU-17) · sin página / con página (reprogramado: no salió el 13/12, DEF-09) |
+
+## Semana 7
+
+| Fecha | Día | Formato | Pieza | Idea |
+| --- | --- | --- | --- | --- |
+| 2026-12-28 | Lunes | Carrusel | Carrusel C6 · Plan Landing Page | Oferta · Laura · Escribe (reprogramado: no salió el 30/11, DEF-09) |
+| 2026-12-30 | Miércoles | Carrusel | Carrusel C9 · Caso Zenti | Trabajos · Diego · Compara (reprogramado: no salió el 11/12, DEF-09) |
 
 ## Para los carruseles nuevos (C13 en adelante)
 Se agregan a `contenido.json` › `carruseles` y a `textos.md` con el mismo formato, se corre `node brand/instagram/generar.mjs --solo=carruseles` y se suma la fila "Carrusel" acá.
