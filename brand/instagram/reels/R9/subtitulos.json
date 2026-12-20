@@ -1,44 +1,44 @@
 {
- "total": 8.98,
+ "total": 9.706,
  "voz": 0.3,
- "cierre": 5.78,
+ "cierre": 6.21,
  "primeraLinea": {
   "ini": 0.3,
-  "fin": 2.0829999999999997
+  "fin": 2.348
  },
  "sabias": {
   "preguntaCuadro0": 1,
   "movimiento": true,
-  "datoDesde": 2.313
+  "datoDesde": 2.583
  },
  "chunks": [
   {
    "ini": 0,
-   "fin": 2.163,
-   "palabras": 12,
-   "texto": "¿Sabías que casi la mitad juzga a una empresa por su página?"
+   "fin": 2.428,
+   "palabras": 13,
+   "texto": "Casi la mitad de la gente juzga a tu empresa por su página."
   },
   {
-   "ini": 2.163,
-   "fin": 4.3660000000000005,
+   "ini": 2.428,
+   "fin": 4.762,
    "palabras": 10,
    "texto": "Lo midió un estudio de Stanford: el 46 por ciento."
   },
   {
-   "ini": 4.3660000000000005,
-   "fin": 5.867000000000001,
+   "ini": 4.762,
+   "fin": 6.263,
    "palabras": 7,
    "texto": "Tu página es tu cara en internet."
   },
   {
-   "ini": 5.867000000000001,
-   "fin": 7.368,
+   "ini": 6.263,
+   "fin": 7.763999999999999,
    "palabras": 5,
    "texto": "Que no te juzguen mal."
   },
   {
-   "ini": 7.368,
-   "fin": 8.869,
+   "ini": 7.763999999999999,
+   "fin": 9.506,
    "palabras": 8,
    "texto": "En Hefesto Webs forjamos tu página a medida."
   }

@@ -1,212 +1,217 @@
 [
  {
-  "texto": "Sabías",
+  "texto": "Casi",
   "inicio": 0,
-  "fin": 0.283
- },
- {
-  "texto": "que",
-  "inicio": 0.308,
-  "fin": 0.478
- },
- {
-  "texto": "casi",
-  "inicio": 0.492,
-  "fin": 0.7
+  "fin": 0.237
  },
  {
   "texto": "la",
-  "inicio": 0.718,
-  "fin": 0.85
+  "inicio": 0.258,
+  "fin": 0.408
  },
  {
   "texto": "mitad",
-  "inicio": 0.862,
-  "fin": 1.107
- },
- {
-  "texto": "juzga",
-  "inicio": 1.128,
-  "fin": 1.374
- },
- {
-  "texto": "a",
-  "inicio": 1.395,
-  "fin": 1.489
- },
- {
-  "texto": "una",
-  "inicio": 1.497,
-  "fin": 1.667
- },
- {
-  "texto": "empresa",
-  "inicio": 1.682,
-  "fin": 2.003
- },
- {
-  "texto": "por",
-  "inicio": 2.031,
-  "fin": 2.201
- },
- {
-  "texto": "su",
-  "inicio": 2.215,
-  "fin": 2.347
- },
- {
-  "texto": "página",
-  "inicio": 2.359,
-  "fin": 2.642
- },
- {
-  "texto": "Lo",
-  "inicio": 3.233,
-  "fin": 3.347
- },
- {
-  "texto": "midió",
-  "inicio": 3.357,
-  "fin": 3.567
- },
- {
-  "texto": "un",
-  "inicio": 3.586,
-  "fin": 3.699
- },
- {
-  "texto": "estudio",
-  "inicio": 3.709,
-  "fin": 3.985
+  "inicio": 0.421,
+  "fin": 0.701
  },
  {
   "texto": "de",
-  "inicio": 4.009,
-  "fin": 4.122
+  "inicio": 0.726,
+  "fin": 0.876
  },
  {
-  "texto": "Stanford",
-  "inicio": 4.132,
-  "fin": 4.44
+  "texto": "la",
+  "inicio": 0.89,
+  "fin": 1.04
  },
  {
-  "texto": "el",
-  "inicio": 4.9,
-  "fin": 5.12
+  "texto": "gente",
+  "inicio": 1.053,
+  "fin": 1.333
  },
  {
-  "texto": "46",
-  "inicio": 5.139,
-  "fin": 5.36
- },
- {
-  "texto": "por",
-  "inicio": 5.379,
-  "fin": 5.662
- },
- {
-  "texto": "ciento",
-  "inicio": 5.687,
-  "fin": 6.159
- },
- {
-  "texto": "Tu",
-  "inicio": 6.833,
-  "fin": 6.966
- },
- {
-  "texto": "página",
-  "inicio": 6.977,
-  "fin": 7.261
- },
- {
-  "texto": "es",
-  "inicio": 7.285,
-  "fin": 7.418
- },
- {
-  "texto": "tu",
-  "inicio": 7.429,
-  "fin": 7.562
- },
- {
-  "texto": "cara",
-  "inicio": 7.573,
-  "fin": 7.781
- },
- {
-  "texto": "en",
-  "inicio": 7.799,
-  "fin": 7.931
- },
- {
-  "texto": "internet",
-  "inicio": 7.943,
-  "fin": 8.302
- },
- {
-  "texto": "Que",
-  "inicio": 8.867,
-  "fin": 8.996
- },
- {
-  "texto": "no",
-  "inicio": 9.007,
-  "fin": 9.108
- },
- {
-  "texto": "te",
-  "inicio": 9.117,
-  "fin": 9.218
- },
- {
-  "texto": "juzguen",
-  "inicio": 9.227,
-  "fin": 9.471
- },
- {
-  "texto": "mal",
-  "inicio": 9.493,
-  "fin": 9.622
- },
- {
-  "texto": "En",
-  "inicio": 10.2,
-  "fin": 10.348
- },
- {
-  "texto": "Hefesto",
-  "inicio": 10.36,
-  "fin": 10.719
- },
- {
-  "texto": "Webs",
-  "inicio": 10.75,
-  "fin": 10.982
- },
- {
-  "texto": "forjamos",
-  "inicio": 11.002,
-  "fin": 11.403
- },
- {
-  "texto": "tu",
-  "inicio": 11.438,
-  "fin": 11.585
- },
- {
-  "texto": "página",
-  "inicio": 11.598,
-  "fin": 11.914
+  "texto": "juzga",
+  "inicio": 1.358,
+  "fin": 1.638
  },
  {
   "texto": "a",
-  "inicio": 11.942,
-  "fin": 12.047
+  "inicio": 1.662,
+  "fin": 1.77
+ },
+ {
+  "texto": "tu",
+  "inicio": 1.779,
+  "fin": 1.93
+ },
+ {
+  "texto": "empresa",
+  "inicio": 1.943,
+  "fin": 2.309
+ },
+ {
+  "texto": "por",
+  "inicio": 2.341,
+  "fin": 2.535
+ },
+ {
+  "texto": "su",
+  "inicio": 2.552,
+  "fin": 2.702
+ },
+ {
+  "texto": "página",
+  "inicio": 2.716,
+  "fin": 3.039
+ },
+ {
+  "texto": "Lo",
+  "inicio": 3.5,
+  "fin": 3.733
+ },
+ {
+  "texto": "midió",
+  "inicio": 3.753,
+  "fin": 4.186
+ },
+ {
+  "texto": "un",
+  "inicio": 4.224,
+  "fin": 4.457
+ },
+ {
+  "texto": "estudio",
+  "inicio": 4.477,
+  "fin": 5.043
+ },
+ {
+  "texto": "de",
+  "inicio": 5.092,
+  "fin": 5.325
+ },
+ {
+  "texto": "Stanford",
+  "inicio": 5.346,
+  "fin": 5.978
+ },
+ {
+  "texto": "el",
+  "inicio": 6.167,
+  "fin": 6.257
+ },
+ {
+  "texto": "46",
+  "inicio": 6.265,
+  "fin": 6.355
+ },
+ {
+  "texto": "por",
+  "inicio": 6.363,
+  "fin": 6.479
+ },
+ {
+  "texto": "ciento",
+  "inicio": 6.489,
+  "fin": 6.683
+ },
+ {
+  "texto": "Tu",
+  "inicio": 7.333,
+  "fin": 7.469
+ },
+ {
+  "texto": "página",
+  "inicio": 7.48,
+  "fin": 7.77
+ },
+ {
+  "texto": "es",
+  "inicio": 7.795,
+  "fin": 7.931
+ },
+ {
+  "texto": "tu",
+  "inicio": 7.942,
+  "fin": 8.078
+ },
+ {
+  "texto": "cara",
+  "inicio": 8.089,
+  "fin": 8.302
+ },
+ {
+  "texto": "en",
+  "inicio": 8.321,
+  "fin": 8.456
+ },
+ {
+  "texto": "internet",
+  "inicio": 8.468,
+  "fin": 8.835
+ },
+ {
+  "texto": "Que",
+  "inicio": 9.467,
+  "fin": 9.596
+ },
+ {
+  "texto": "no",
+  "inicio": 9.607,
+  "fin": 9.708
+ },
+ {
+  "texto": "te",
+  "inicio": 9.717,
+  "fin": 9.818
+ },
+ {
+  "texto": "juzguen",
+  "inicio": 9.827,
+  "fin": 10.071
+ },
+ {
+  "texto": "mal",
+  "inicio": 10.093,
+  "fin": 10.222
+ },
+ {
+  "texto": "En",
+  "inicio": 10.767,
+  "fin": 10.981
+ },
+ {
+  "texto": "Hefesto",
+  "inicio": 11,
+  "fin": 11.521
+ },
+ {
+  "texto": "Webs",
+  "inicio": 11.567,
+  "fin": 11.904
+ },
+ {
+  "texto": "forjamos",
+  "inicio": 11.933,
+  "fin": 12.516
+ },
+ {
+  "texto": "tu",
+  "inicio": 12.567,
+  "fin": 12.781
+ },
+ {
+  "texto": "página",
+  "inicio": 12.8,
+  "fin": 13.26
+ },
+ {
+  "texto": "a",
+  "inicio": 13.3,
+  "fin": 13.453
  },
  {
   "texto": "medida",
-  "inicio": 12.056,
-  "fin": 12.373
+  "inicio": 13.467,
+  "fin": 13.927
  }
 ]

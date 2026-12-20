@@ -27,3 +27,6 @@ brand/instagram/reels/mascota/partes-extra-reposo/
 brand/instagram/reels/*/sitio/
 brand/instagram/reels/*/voz-final.mp3
 brand/instagram/reels/*/boca-final.json
+
+# informes de audio generados por brand/instagram/reels/escuchar.mjs
+brand/instagram/reels/*/audio/

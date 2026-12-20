@@ -12,13 +12,19 @@ import { fileURLToPath } from 'node:url';
 
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 const aqui = new URL('./', import.meta.url), ruta = (r) => fileURLToPath(new URL(r, aqui));
-export const ESTILO = 'Leé esto en español rioplatense (Argentina), con voseo, como un herrero de unos 40 años: voz grave, cálida y segura, ritmo ágil de reel de Instagram, sonando natural y cercano, no como locutor:';
+export const ESTILO = 'Argentine Spanish (rioplatense, with voseo), deep, warm and confident voice like a 40-year-old blacksmith, brisk Instagram-reel pace, natural and close, not like an announcer';
 
 function clave() {
   const archivo = `${homedir()}/.claves/gemini.txt`;
   const c = (process.env.GEMINI_API_KEY ?? (existsSync(archivo) ? readFileSync(archivo, 'utf8') : '')).trim();
   if (!c) { console.error(`Falta la clave de Gemini: guardala en ${archivo}.`); process.exit(1); }
   return c;
+}
+
+/** ¿Hay clave guardada? (clave() cierra el programa si no hay; esto solo avisa) */
+export function hayClave() {
+  const archivo = `${homedir()}/.claves/gemini.txt`;
+  return !!(process.env.GEMINI_API_KEY ?? (existsSync(archivo) ? readFileSync(archivo, 'utf8') : '')).trim();
 }
 
 async function pedir(url, cuerpo) {
@@ -39,13 +45,13 @@ async function modeloTTS() {
 
 /**
  * Pide el audio a Gemini. Devuelve PCM de 16 bits mono y su frecuencia.
- * El tono va en una sección de notas, separada de la sección TRANSCRIPT (lo único que se lee), como recomienda Google:
- * pegado al texto, Gemini lo leía en voz alta. El modelo de voz no acepta systemInstruction.
+ * El tono va entre corchetes antes del texto (ver el comentario de abajo). El modelo de voz no acepta systemInstruction.
  * Con estilo = null se pide solo el texto (sirve de referencia para controlar la duración).
  */
 async function generar(modelo, texto, voz, estilo = ESTILO) {
-  const prompt = estilo == null ? texto
-    : `### DIRECTOR'S NOTES (do not read aloud)\n${estilo.replace(/:$/, '.')}\n\n### TRANSCRIPT (read only this, word for word)\n${texto}`;
+  // El estilo va entre corchetes pegado al texto (etiqueta de voz de Gemini 3). Con las "notas de dirección" en una sección aparte,
+  // gemini-3.8-flash-tts las leía en voz alta (R9, 2026-12-20: 4 de 4 intentos); con corchetes, el arranque salió limpio.
+  const prompt = estilo == null ? texto : `[${estilo.replace(/[:.]$/, '')}] ${texto}`;
   const j = await pedir(`${API}/${modelo}:generateContent`, {
     contents: [{ parts: [{ text: prompt }] }],
     generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voz } } } },
@@ -60,6 +66,37 @@ async function generar(modelo, texto, voz, estilo = ESTILO) {
  * (menos de 0,4 s) que viene después de un silencio de 0,2 s o más. Se corta desde ese silencio y se apaga suave.
  */
 export function sacarRuidoFinal({ pcm, tasa }) {
+  const prim = quitarGolpeFinal({ pcm, tasa });
+  ({ pcm, tasa } = prim);
+  const resto = sacarRuidoSeparado({ pcm, tasa });
+  return { pcm: resto.pcm, tasa, cortado: prim.cortado + resto.cortado };
+}
+
+/**
+ * Golpe de ruido PEGADO al final de la voz (sin silencio de por medio): en los últimos 0,5 s el nivel salta a más de
+ * 1,4 veces el nivel fuerte de la voz (percentil 90) y llega hasta el final del audio. Se corta donde empieza el salto.
+ * Medido en el R9 (2026-12-20): el golpe llegaba a -3 dB y el audio quedaba cortado en seco (pico 0 dB, 30 muestras recortadas).
+ */
+export function quitarGolpeFinal({ pcm, tasa }, fps = 30) {
+  const paso = Math.round(tasa / fps), n = pcm.length / 2, rms = [];
+  for (let i = 0; i < n; i += paso) { let s = 0, c = 0; for (let j = i; j < Math.min(n, i + paso); j++) { const v = pcm.readInt16LE(j * 2) / 32768; s += v * v; c++; } rms.push(Math.sqrt(s / c)); }
+  const cola = Math.round(0.5 * fps);
+  if (rms.length < cola * 3) return { pcm, tasa, cortado: 0 };
+  const habla = rms.slice(0, rms.length - cola).slice().sort((a, b) => a - b), ref = habla[Math.floor(habla.length * 0.9)], umbral = 1.4 * ref;
+  let i = rms.length - 1;
+  if (rms.slice(-3).every(v => v <= umbral)) return { pcm, tasa, cortado: 0 };   // el final no es un golpe
+  while (i >= 0 && (rms[i] > umbral || (i > 0 && rms[i - 1] > umbral))) i--;       // sube mientras sea fuerte (aguanta un cuadro flojo suelto)
+  const inicio = i + 1;
+  if (rms.length - inicio > cola) return { pcm, tasa, cortado: 0 };                  // dura demasiado: puede ser una palabra fuerte, no se toca
+  if (inicio > 0 && rms[inicio - 1] > 0.6 * ref) return { pcm, tasa, cortado: 0 };   // viene pegado a voz fuerte: no es un salto
+  const hasta = Math.max(0, inicio * paso), fundido = Math.min(hasta, Math.round(0.08 * tasa));
+  const out = Buffer.from(pcm.subarray(0, hasta * 2));
+  for (let k = 0; k < fundido; k++) { const pos = (hasta - 1 - k) * 2; out.writeInt16LE(Math.round(out.readInt16LE(pos) * (k / fundido)), pos); }
+  return { pcm: out, tasa, cortado: (n - hasta) / tasa };
+}
+
+/** El golpe que viene después de un silencio de 0,2 s o más (ver sacarRuidoFinal). */
+function sacarRuidoSeparado({ pcm, tasa }) {
   const ener = energia({ pcm, tasa }), fps = 30, voz = ener.map(v => v > 0.06);
   let fin = voz.lastIndexOf(true) + 1, cortes = 0;
   while (fin > 0) {
@@ -135,6 +172,35 @@ export function alinear(texto, ener, fps = 30) {
   return palabras;
 }
 
+/**
+ * A veces Gemini lee en voz alta las notas de dirección (el estilo) antes del texto (visto en el R9, 2026-12-20: 7 s de
+ * "Leé esto en español rioplatense… no como locutor" al arrancar). Se le pide a un modelo que escuche los primeros 10 s
+ * y se compara con el guion. Devuelve { ok, escuchado } o { ok: null } si no se pudo verificar (sin cuota o sin clave).
+ */
+const normal = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ ]/g, ' ').split(/\s+/).filter(Boolean);
+export async function verificarArranque({ pcm, tasa }, texto) {
+  if (!hayClave()) return { ok: null, escuchado: '' };
+  try {
+    const diez = pcm.subarray(0, Math.min(pcm.length, tasa * 2 * 10)), tmp = ruta('verificar-arranque.mp3');
+    aMp3({ pcm: diez, tasa }, tmp);
+    const b64 = readFileSync(tmp).toString('base64'); rmSync(tmp);
+    const { models = [] } = await pedir(`${API}/models?pageSize=1000`);
+    const hay = new Set(models.filter(m => (m.supportedGenerationMethods ?? []).includes('generateContent')).map(m => m.name.replace(/^models\//, '')));
+    for (const modelo of ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-3.8-flash'].filter(m => hay.has(m))) {
+      try {
+        const j = await pedir(`${API}/models/${modelo}:generateContent`, { contents: [{ parts: [{ text: 'Transcribí EXACTAMENTE, palabra por palabra y sin corregir, lo que se dice en este audio. Respondé solo con la transcripción.' }, { inlineData: { mimeType: 'audio/mp3', data: b64 } }] }] });
+        const escuchado = (j.candidates?.[0]?.content?.parts ?? []).map(p => p.text).join('').trim();
+        if (!escuchado) continue;
+        const dicho = normal(escuchado), guion = normal(texto).slice(0, 3).join(' ');
+        // el guion tiene que empezar en las primeras 3 palabras que se oyen (deja pasar un "eh" o una muletilla)
+        const ok = [0, 1, 2].some(i => dicho.slice(i, i + 3).join(' ') === guion);
+        return { ok, escuchado };
+      } catch { /* sin cuota con este modelo: se prueba el siguiente */ }
+    }
+  } catch { /* sin clave o sin red */ }
+  return { ok: null, escuchado: '' };
+}
+
 // ── Línea de comandos ──
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const l = process.argv.indexOf('--limpiar');
@@ -157,7 +223,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const reel = JSON.parse(readFileSync(ruta('guiones.json'), 'utf8')).reels.find(r => r.id === id);
     const voz = reel.voz.replace(/^gemini:/, ''), texto = reel.lineas.map(l => l.texto).join(' ');
     const dir = ruta(`${id}/`); mkdirSync(dir, { recursive: true });
-    const audio = sacarRuidoFinal(await generar(modelo, texto, voz, reel.estiloVoz ?? ESTILO));
+    let audio;
+    for (let intento = 1; intento <= 4; intento++) {
+      audio = sacarRuidoFinal(await generar(modelo, texto, voz, reel.estiloVoz ?? ESTILO));
+      const v = await verificarArranque(audio, texto);
+      if (v.ok === null) { console.log('aviso: no se pudo verificar el arranque de la voz; escuchala con escuchar.mjs'); break; }
+      if (v.ok) { if (intento > 1) console.log(`el arranque salió bien en el intento ${intento}`); break; }
+      console.log(`intento ${intento}: Gemini leyó el estilo en voz alta ("${v.escuchado.slice(0, 60)}…"); se genera de nuevo`);
+      if (intento === 4) { console.error('✗ la voz arranca con el estilo leído en voz alta después de 4 intentos: no se guarda'); process.exit(1); }
+    }
     if (audio.cortado) console.log(`ruido final quitado: ${audio.cortado.toFixed(2)} s`);
     aMp3(audio, dir + 'voz.mp3');
     const ener = energia(audio);
