@@ -69,7 +69,7 @@
 | --- | --- | --- | --- | --- |
 | 2026-12-21 | Lunes | Carrusel | Carrusel C12 · La página de tu consultorio | Consejos · Laura · Descubre |
 | 2026-12-23 | Miércoles | Reel | Reel R3 · Así se pide turno | Caso real (HU-17) · el recorrido en quiropraxiacipolletti.com |
-| 2026-12-26 | Sábado | Reel por hacer | Reel R11 · ¿Sabías que? Blockbuster y Netflix (se rehace con un cierre que une el dato con Hefesto) | Se cambia a "Reel" cuando el video y su texto estén aprobados |
+| 2026-12-26 | Sábado | Reel | Reel R11 · ¿Sabías que? Blockbuster y Netflix | ¿Sabías que? (HU-19) · dato D4, Blockbuster y Netflix (rehecho con la historia completa; video aprobado por Matias el 2026-12-17) |
 | 2026-12-27 | Domingo | Reel | Reel R5 · Antes y después: Quiropraxia Cipolletti | Caso real (HU-17) · sin página / con página (reprogramado: no salió el 13/12, DEF-09) |
 
 ## Semana 7

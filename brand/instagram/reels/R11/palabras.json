@@ -2,181 +2,451 @@
  {
   "texto": "Sabías",
   "inicio": 0,
-  "fin": 0.48
+  "fin": 0.323
  },
  {
   "texto": "que",
-  "inicio": 0.521,
-  "fin": 0.809
+  "inicio": 0.351,
+  "fin": 0.545
  },
  {
   "texto": "Blockbuster",
-  "inicio": 0.834,
-  "fin": 1.633
+  "inicio": 0.562,
+  "fin": 1.1
  },
  {
   "texto": "pudo",
-  "inicio": 1.703,
-  "fin": 2.055
+  "inicio": 1.147,
+  "fin": 1.384
  },
  {
   "texto": "comprar",
-  "inicio": 2.085,
-  "fin": 2.629
+  "inicio": 1.404,
+  "fin": 1.77
  },
  {
   "texto": "Netflix",
-  "inicio": 2.676,
-  "fin": 3.219
+  "inicio": 1.802,
+  "fin": 2.168
  },
  {
   "texto": "En",
-  "inicio": 3.367,
-  "fin": 3.477
+  "inicio": 2.9,
+  "fin": 3.063
  },
  {
   "texto": "el",
-  "inicio": 3.487,
-  "fin": 3.598
+  "inicio": 3.077,
+  "fin": 3.24
  },
  {
   "texto": "año",
-  "inicio": 3.608,
-  "fin": 3.75
+  "inicio": 3.254,
+  "fin": 3.464
  },
  {
   "texto": "2000",
-  "inicio": 3.762,
-  "fin": 3.936
+  "inicio": 3.482,
+  "fin": 3.738
  },
  {
-  "texto": "por",
-  "inicio": 3.952,
-  "fin": 4.094
+  "texto": "Netflix",
+  "inicio": 3.76,
+  "fin": 4.156
  },
  {
-  "texto": "50",
-  "inicio": 4.106,
-  "fin": 4.217
+  "texto": "era",
+  "inicio": 4.191,
+  "fin": 4.4
  },
  {
-  "texto": "millones",
-  "inicio": 4.227,
-  "fin": 4.528
+  "texto": "una",
+  "inicio": 4.419,
+  "fin": 4.628
  },
  {
-  "texto": "de",
-  "inicio": 4.554,
-  "fin": 4.665
+  "texto": "empresa",
+  "inicio": 4.646,
+  "fin": 5.042
  },
  {
-  "texto": "dólares",
-  "inicio": 4.674,
-  "fin": 4.943
- },
- {
-  "texto": "Y",
-  "inicio": 5.4,
-  "fin": 5.467
- },
- {
-  "texto": "dijo",
-  "inicio": 5.473,
-  "fin": 5.621
+  "texto": "chica",
+  "inicio": 5.077,
+  "fin": 5.379
  },
  {
   "texto": "que",
+  "inicio": 5.406,
+  "fin": 5.615
+ },
+ {
+  "texto": "alquilaba",
   "inicio": 5.633,
-  "fin": 5.754
+  "fin": 6.122
  },
  {
-  "texto": "no",
-  "inicio": 5.765,
-  "fin": 5.859
+  "texto": "DVD",
+  "inicio": 6.165,
+  "fin": 6.374
  },
  {
-  "texto": "Hoy",
-  "inicio": 6.4,
-  "fin": 6.585
+  "texto": "por",
+  "inicio": 6.393,
+  "fin": 6.602
  },
  {
-  "texto": "Blockbuster",
-  "inicio": 6.601,
-  "fin": 7.116
+  "texto": "correo",
+  "inicio": 6.62,
+  "fin": 6.97
  },
  {
-  "texto": "casi",
-  "inicio": 7.161,
-  "fin": 7.388
+  "texto": "Sus",
+  "inicio": 7.667,
+  "fin": 7.954
  },
  {
-  "texto": "no",
-  "inicio": 7.407,
-  "fin": 7.552
+  "texto": "fundadores",
+  "inicio": 7.979,
+  "fin": 8.712
  },
  {
-  "texto": "existe",
-  "inicio": 7.564,
-  "fin": 7.873
+  "texto": "le",
+  "inicio": 8.776,
+  "fin": 9
  },
  {
-  "texto": "No",
-  "inicio": 8.367,
-  "fin": 8.489
+  "texto": "ofrecieron",
+  "inicio": 9.019,
+  "fin": 9.753
  },
  {
-  "texto": "te",
-  "inicio": 8.499,
-  "fin": 8.621
- },
- {
-  "texto": "quedes",
-  "inicio": 8.632,
-  "fin": 8.893
- },
- {
-  "texto": "afuera",
-  "inicio": 8.916,
-  "fin": 9.177
- },
- {
-  "texto": "En",
-  "inicio": 9.633,
-  "fin": 9.783
- },
- {
-  "texto": "Hefesto",
-  "inicio": 9.796,
-  "fin": 10.16
- },
- {
-  "texto": "Webs",
-  "inicio": 10.192,
-  "fin": 10.427
- },
- {
-  "texto": "forjamos",
-  "inicio": 10.448,
-  "fin": 10.854
- },
- {
-  "texto": "tu",
-  "inicio": 10.89,
-  "fin": 11.039
- },
- {
-  "texto": "página",
-  "inicio": 11.052,
-  "fin": 11.373
+  "texto": "vendérsela",
+  "inicio": 9.816,
+  "fin": 10.55
  },
  {
   "texto": "a",
-  "inicio": 11.401,
-  "fin": 11.508
+  "inicio": 10.614,
+  "fin": 10.773
+ },
+ {
+  "texto": "Blockbuster",
+  "inicio": 10.787,
+  "fin": 11.585
+ },
+ {
+  "texto": "por",
+  "inicio": 11.654,
+  "fin": 11.941
+ },
+ {
+  "texto": "50",
+  "inicio": 11.966,
+  "fin": 12.19
+ },
+ {
+  "texto": "millones",
+  "inicio": 12.209,
+  "fin": 12.815
+ },
+ {
+  "texto": "de",
+  "inicio": 12.868,
+  "fin": 13.091
+ },
+ {
+  "texto": "dólares",
+  "inicio": 13.111,
+  "fin": 13.653
+ },
+ {
+  "texto": "El",
+  "inicio": 14.333,
+  "fin": 14.455
+ },
+ {
+  "texto": "director",
+  "inicio": 14.465,
+  "fin": 14.794
+ },
+ {
+  "texto": "de",
+  "inicio": 14.823,
+  "fin": 14.944
+ },
+ {
+  "texto": "Blockbuster",
+  "inicio": 14.955,
+  "fin": 15.387
+ },
+ {
+  "texto": "dijo",
+  "inicio": 15.425,
+  "fin": 15.616
+ },
+ {
+  "texto": "que",
+  "inicio": 15.632,
+  "fin": 15.788
+ },
+ {
+  "texto": "no",
+  "inicio": 15.802,
+  "fin": 15.923
+ },
+ {
+  "texto": "creía",
+  "inicio": 16.933,
+  "fin": 17.009
+ },
+ {
+  "texto": "que",
+  "inicio": 17.016,
+  "fin": 17.068
+ },
+ {
+  "texto": "la",
+  "inicio": 17.073,
+  "fin": 17.113
+ },
+ {
+  "texto": "fiebre",
+  "inicio": 17.117,
+  "fin": 17.204
+ },
+ {
+  "texto": "de",
+  "inicio": 17.212,
+  "fin": 17.253
+ },
+ {
+  "texto": "internet",
+  "inicio": 17.256,
+  "fin": 17.367
+ },
+ {
+  "texto": "era",
+  "inicio": 17.377,
+  "fin": 17.429
+ },
+ {
+  "texto": "exagerada",
+  "inicio": 17.434,
+  "fin": 17.556
+ },
+ {
+  "texto": "Años",
+  "inicio": 18.167,
+  "fin": 18.262
+ },
+ {
+  "texto": "después",
+  "inicio": 18.27,
+  "fin": 18.418
+ },
+ {
+  "texto": "Netflix",
+  "inicio": 18.431,
+  "fin": 18.578
+ },
+ {
+  "texto": "pasó",
+  "inicio": 18.591,
+  "fin": 18.686
+ },
+ {
+  "texto": "a",
+  "inicio": 18.695,
+  "fin": 18.738
+ },
+ {
+  "texto": "valer",
+  "inicio": 18.742,
+  "fin": 18.855
+ },
+ {
+  "texto": "más",
+  "inicio": 18.864,
+  "fin": 18.942
+ },
+ {
+  "texto": "de",
+  "inicio": 18.949,
+  "fin": 19.01
+ },
+ {
+  "texto": "150",
+  "inicio": 19.015,
+  "fin": 19.093
+ },
+ {
+  "texto": "000",
+  "inicio": 19.2,
+  "fin": 19.725
+ },
+ {
+  "texto": "millones",
+  "inicio": 19.771,
+  "fin": 20.88
+ },
+ {
+  "texto": "de",
+  "inicio": 20.977,
+  "fin": 21.386
+ },
+ {
+  "texto": "dólares",
+  "inicio": 21.421,
+  "fin": 22.414
+ },
+ {
+  "texto": "Y",
+  "inicio": 23.3,
+  "fin": 23.471
+ },
+ {
+  "texto": "Blockbuster",
+  "inicio": 23.486,
+  "fin": 24.339
+ },
+ {
+  "texto": "pasó",
+  "inicio": 24.413,
+  "fin": 24.789
+ },
+ {
+  "texto": "de",
+  "inicio": 24.821,
+  "fin": 25.06
+ },
+ {
+  "texto": "9",
+  "inicio": 25.081,
+  "fin": 25.252
+ },
+ {
+  "texto": "000",
+  "inicio": 25.833,
+  "fin": 25.904
+ },
+ {
+  "texto": "tiendas",
+  "inicio": 25.91,
+  "fin": 26.043
+ },
+ {
+  "texto": "a",
+  "inicio": 26.054,
+  "fin": 26.093
+ },
+ {
+  "texto": "una",
+  "inicio": 26.097,
+  "fin": 26.167
+ },
+ {
+  "texto": "sola",
+  "inicio": 26.173,
+  "fin": 26.259
+ },
+ {
+  "texto": "Tu",
+  "inicio": 27.4,
+  "fin": 27.518
+ },
+ {
+  "texto": "negocio",
+  "inicio": 27.528,
+  "fin": 27.814
+ },
+ {
+  "texto": "también",
+  "inicio": 27.839,
+  "fin": 28.125
+ },
+ {
+  "texto": "tiene",
+  "inicio": 28.15,
+  "fin": 28.369
+ },
+ {
+  "texto": "que",
+  "inicio": 28.388,
+  "fin": 28.54
+ },
+ {
+  "texto": "estar",
+  "inicio": 28.553,
+  "fin": 28.772
+ },
+ {
+  "texto": "en",
+  "inicio": 28.791,
+  "fin": 28.909
+ },
+ {
+  "texto": "internet",
+  "inicio": 28.919,
+  "fin": 29.239
+ },
+ {
+  "texto": "No",
+  "inicio": 29.833,
+  "fin": 29.941
+ },
+ {
+  "texto": "te",
+  "inicio": 29.95,
+  "fin": 30.057
+ },
+ {
+  "texto": "quedes",
+  "inicio": 30.067,
+  "fin": 30.297
+ },
+ {
+  "texto": "afuera",
+  "inicio": 30.317,
+  "fin": 30.547
+ },
+ {
+  "texto": "En",
+  "inicio": 31.133,
+  "fin": 31.303
+ },
+ {
+  "texto": "Hefesto",
+  "inicio": 31.318,
+  "fin": 31.731
+ },
+ {
+  "texto": "Webs",
+  "inicio": 31.767,
+  "fin": 32.034
+ },
+ {
+  "texto": "forjamos",
+  "inicio": 32.057,
+  "fin": 32.518
+ },
+ {
+  "texto": "tu",
+  "inicio": 32.558,
+  "fin": 32.728
+ },
+ {
+  "texto": "página",
+  "inicio": 32.743,
+  "fin": 33.107
+ },
+ {
+  "texto": "a",
+  "inicio": 33.139,
+  "fin": 33.26
  },
  {
   "texto": "medida",
-  "inicio": 11.518,
-  "fin": 11.839
+  "inicio": 33.271,
+  "fin": 33.635
  }
 ]

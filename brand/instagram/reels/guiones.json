@@ -345,7 +345,7 @@
    "cola": 0.6,
    "lineas": [
     {
-     "texto": "¿Sabías que casi la mitad juzga a una empresa por su página?",
+     "texto": "Casi la mitad de la gente juzga a tu empresa por su página.",
      "marca": "su página",
      "escena": {
       "tipo": "pregunta",
@@ -447,26 +447,56 @@
      }
     },
     {
-     "texto": "En el año 2000, por 50 millones de dólares.",
+     "texto": "En el año 2000, Netflix era una empresa chica que alquilaba DVD por correo.",
+     "marca": "DVD por correo",
+     "escena": {
+      "tipo": "texto"
+     }
+    },
+    {
+     "texto": "Sus fundadores le ofrecieron vendérsela a Blockbuster por 50 millones de dólares.",
      "marca": "50 millones",
      "escena": {
       "tipo": "numero",
       "valor": 50,
       "prefijo": "US$ ",
       "sufijo": " M",
-      "etiqueta": "para comprar Netflix, en el año 2000"
+      "etiqueta": "lo que pidieron por Netflix, en el año 2000"
      }
     },
     {
-     "texto": "Y dijo que no.",
+     "texto": "El director de Blockbuster dijo que no: creía que la fiebre de internet era exagerada.",
      "marca": "no",
      "escena": {
       "tipo": "no"
      }
     },
     {
-     "texto": "Hoy Blockbuster casi no existe.",
-     "marca": "casi no existe"
+     "texto": "Años después, Netflix pasó a valer más de 150.000 millones de dólares.",
+     "marca": "150.000 millones",
+     "escena": {
+      "tipo": "numero",
+      "valor": 150,
+      "prefijo": "+US$ ",
+      "sufijo": " mil M",
+      "etiqueta": "lo que valía Netflix en 2023 (Fortune)"
+     }
+    },
+    {
+     "texto": "Y Blockbuster pasó de 9.000 tiendas a una sola.",
+     "marca": "una sola",
+     "escena": {
+      "tipo": "texto",
+      "icono": "tienda"
+     }
+    },
+    {
+     "texto": "Tu negocio también tiene que estar en internet.",
+     "marca": "internet",
+     "escena": {
+      "tipo": "texto",
+      "icono": "navegador"
+     }
     },
     {
      "texto": "No te quedes afuera. En Hefesto Webs forjamos tu página a medida.",
