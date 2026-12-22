@@ -20,7 +20,7 @@
 - **RN-19.2 (sin exagerar):** el dato se dice como dice la fuente, sin redondear para que suene más fuerte ni sacarlo de contexto. El puente no promete resultados ("con una página vas a vender el doble").
 - **RN-19.3 (estructura):**
   - **gancho (0 a 2 s):** "¿Sabías que…?" y la primera parte del dato, a la vista desde el cuadro 0, con movimiento desde el primer segundo;
-  - **el dato (hasta los 6 s):** el número o el hecho principal, grande, con una animación que lo muestre;
+  - **el dato (hasta los 8 s):** el número o el hecho principal, grande, con una animación que lo muestre;
   - **puente:** una frase que lo conecte con el negocio de quien mira ("Si no querés que te pase con tu negocio…");
   - **cierre:** "Hefesto Webs · WhatsApp 260 466-1138" (o @hefestowebs);
   - duración de **8 a 30 s** (según la historia; subido de 15 s por pedido de Matias, 2026-12-17).
@@ -28,6 +28,7 @@
 - **RN-19.5 (voz y texto):** los textos se leen sin sonido. La voz es opcional: si lleva, es la de Hefesto (Gemini) a x1,5 sin pausas largas (RN-17.9). Hefesto puede aparecer en el cierre, pero no es obligatorio.
 - **RN-19.6 (texto del reel):** igual que RN-17.7 (palabra clave en los primeros 125 caracteres, de 3 a 5 hashtags, pedido de guardar o mandar), más la línea "Fuente: …".
 - **RN-19.7 (cómo se mide):** a las 48 h, con Buzzfy: cuántos lo pasan de largo, cuánto lo miran, compartidos y guardados, comparados con los reels de Hefesto.
+- **RN-19.8 (la voz abre con "¿Sabías que…?" y deja 1 s de pausa):** la primera línea hablada es **solo** "¿Sabías que…?" (no se saca de la voz aunque el cartel ya la muestre), y después la voz se detiene **1 segundo** antes de contar el dato, para dar curiosidad. La pausa se mide en el audio final del MP4 (`pausaCuriosidad` en `subtitulos.json`, con una tolerancia de 0,1 s). Se pide con `"pausaCuriosidad": 1` en el guion. Rige para los reels nuevos desde 2026-12-22 (pedido de Matias, porque el R9 salió sin el "¿Sabías que?" hablado); el R9 y el R10 ya estaban publicados y quedan como salieron.
 
 ## Casos límite
 - **Dos fuentes dicen cosas distintas:** se usa la más seria y se dice como la dice esa, o el dato no se usa.
@@ -40,9 +41,10 @@
 | CA-19.1 | Dada la lista de datos, entonces cada uno tiene fuente con link, el puente y si Matias lo aprobó | Escenario BDD |
 | CA-19.2 | Dado cada reel, entonces es un MP4 H.264 de 1080×1920, de 8 a 30 s y de menos de 20 MB | Escenario BDD |
 | CA-19.3 | Dado cada reel, entonces en el cuadro 0 ya se ve "¿Sabías que…?" y hay movimiento antes de los 0,5 s | Escenario BDD |
-| CA-19.4 | Dado cada reel, entonces el dato principal aparece antes de los 6 s y el último tramo muestra "Hefesto Webs" y el WhatsApp | Escenario BDD |
+| CA-19.4 | Dado cada reel, entonces el dato principal aparece antes de los 8 s y el último tramo muestra "Hefesto Webs" y el WhatsApp | Escenario BDD |
 | CA-19.5 | Dado el texto de cada reel en `textos.md`, entonces cumple RN-19.6 y su "Fuente:" es la de la lista | Escenario BDD |
 | CA-19.6 | Dados los reels, cuando Matias los ve en el celular, entonces el dato da curiosidad, la animación se ve prolija y el puente no suena forzado | Checklist |
+| CA-19.7 | Dado cada reel nuevo, entonces su primera línea hablada es solo "¿Sabías que…?" y hay 1 s de pausa (±0,1 s) medida en el audio antes del dato | Escenario BDD |
 
 ## Checklist (lo firma Matias)
 - [ ] CA-19.6: ¿El dato da curiosidad, la animación se ve prolija y el puente no suena forzado? — firma: ____
@@ -53,3 +55,4 @@
 ## Historial
 - 2026-11-27: creada. Matias propone el "¿Sabías que…?" con animación 2D, con datos que no tienen que ser sobre páginas web, conectados con "si no querés que te pase esto, escribinos". La HU-18 queda en pausa.
 - 2026-11-27: aprobada por Matias.
+- 2026-12-22: Matias pide que la voz diga siempre "¿Sabías que…?" y deje 1 s de pausa (RN-19.8, CA-19.7). Por eso y por las historias más largas, el dato principal pasa de "antes de los 6 s" a "antes de los 8 s" (RN-19.3, CA-19.4).

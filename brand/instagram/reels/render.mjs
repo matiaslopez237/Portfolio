@@ -52,19 +52,28 @@ bocaDe(dir + 'voz.mp3', dir + 'boca.json');
 const leerJson = (f) => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
 // RN-17.9: con "velocidad", la voz se acelera sin cambiar el tono (atempo) y se acortan sus pausas largas.
 // Las palabras y la boca se vuelven a ubicar sobre esa voz final (voz-final.mp3). Sin "velocidad", la voz queda como está.
+let pausaMedida = null;
 let vozFinal = dir + 'voz.mp3', voz = { palabras: leerJson(dir + 'palabras.json'), energia: leerJson(dir + 'energia.json'), boca: leerJson(dir + 'boca.json') };
 if (reel.velocidad) {
-  const { acortarPausas } = await import('./velocidad.mjs');
+  const { acortarPausas, insertarPausa } = await import('./velocidad.mjs');
   const { energia, alinear, aMp3 } = await import('./voz-gemini.mjs');
   const pcm = execFileSync(ffmpeg, ['-loglevel', 'error', '-i', dir + 'voz.mp3', '-filter:a', `atempo=${reel.velocidad}`, '-f', 's16le', '-ac', '1', '-ar', '24000', '-'], { maxBuffer: 1 << 28 });
-  const a = acortarPausas({ pcm, tasa: 24000 });
-  vozFinal = dir + 'voz-final.mp3'; aMp3(a, vozFinal);
-  const ener = energia(a);
-  bocaDe(vozFinal, dir + 'boca-final.json');
+  let a = acortarPausas({ pcm, tasa: 24000 });
+  vozFinal = dir + 'voz-final.mp3';
   // las palabras se ubican sobre la voz acelerada sin recortar (con sus pausas, se ve dónde termina cada frase)
   // y después se corren a la voz recortada
-  const palabras = alinear(reel.lineas.map(x => x.texto).join(' '), energia({ pcm, tasa: 24000 }))
+  let palabras = alinear(reel.lineas.map(x => x.texto).join(' '), energia({ pcm, tasa: 24000 }))
     .map(p => ({ ...p, inicio: +a.mover(p.inicio).toFixed(3), fin: +a.mover(p.fin).toFixed(3) }));
+  // HU-19 (RN-19.8): pausa de curiosidad después de "¿Sabías que…?" (se mide en este audio final)
+  if (reel.pausaCuriosidad) {
+    const nApertura = reel.lineas[0].texto.split(/\s+/).length;
+    const r = insertarPausa(a, palabras, nApertura, reel.pausaCuriosidad);
+    a = { ...a, pcm: r.pcm }; palabras = r.palabras; pausaMedida = r.pausa;
+    console.log(`pausa de curiosidad: ${r.pausa.toFixed(2)} s después de "${reel.lineas[0].texto}"`);
+  }
+  aMp3(a, vozFinal);
+  const ener = energia(a);
+  bocaDe(vozFinal, dir + 'boca-final.json');
   voz = { palabras, energia: ener, boca: leerJson(dir + 'boca-final.json') };
   console.log(`voz x${reel.velocidad}: ${(ener.length / 30).toFixed(1)} s (pausas acortadas: ${a.quitado.toFixed(2)} s)`);
 }
@@ -99,6 +108,7 @@ const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 await p.goto(`http://localhost:${puerto}/reels/${SABIAS ? 'sabias' : 'reel'}.html`, { waitUntil: 'networkidle' });
 const info = await p.evaluate((d) => window.armar(d), datos);
+if (pausaMedida !== null && info.sabias) info.sabias.pausaCuriosidad = +pausaMedida.toFixed(2);
 writeFileSync(dir + 'subtitulos.json', JSON.stringify(info, null, 1));
 console.log(`${id}: ${info.total.toFixed(1)} s, ${info.chunks.length} subtítulos`);
 // Teléfono (HU-17): dónde queda y si tapa el subtítulo (lo lee el escenario CA-17.3)

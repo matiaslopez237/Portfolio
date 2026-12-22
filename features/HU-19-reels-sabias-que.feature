@@ -42,7 +42,7 @@ Característica: Reels "¿Sabías que…?" con animación 2D
   @CA-19.4
   Esquema del escenario: El reel <reel> muestra el dato a tiempo y cierra con el WhatsApp
     Dado el reel "¿Sabías que…?" "<reel>"
-    Entonces el dato principal aparece antes de los 6 segundos
+    Entonces el dato principal aparece antes de los 8 segundos
     Y el último tramo de 3 s o más es el cierre con el WhatsApp y @hefestowebs
 
     Ejemplos:
@@ -62,4 +62,15 @@ Característica: Reels "¿Sabías que…?" con animación 2D
       | reel |
       | R9   |
       | R10  |
+      | R11  |
+
+  @CA-19.7
+  Esquema del escenario: El reel <reel> abre hablando "¿Sabías que…?" y deja 1 segundo de pausa
+    Dado el reel "¿Sabías que…?" "<reel>"
+    Entonces su primera línea hablada es solo "¿Sabías que…?"
+    Y deja una pausa de 1 segundo antes del dato
+
+    # El R9 y el R10 salieron antes de esta regla (2026-12-22) y quedan como salieron.
+    Ejemplos:
+      | reel |
       | R11  |

@@ -65,3 +65,13 @@ Then('tiene una línea "Fuente:" con la fuente de su dato', function () {
   const claves = (this.filaDato.fuente.match(/[A-ZÁÉÍÓÚ][\p{L}]{3,}/gu) ?? []).filter(w => !['Nota', 'Página'].includes(w));
   assert.ok(claves.some(k => linea.includes(k)), `"${linea}" no nombra la fuente de la lista (${claves.join(', ')})`);
 });
+
+// CA-19.7 (RN-19.8): la voz abre con "¿Sabías que…?" solo y hay 1 s de pausa antes del dato
+Then('su primera línea hablada es solo "¿Sabías que…?"', function () {
+  assert.equal(this.guion.lineas[0].texto, '¿Sabías que…?', 'la primera línea del guion no es "¿Sabías que…?"');
+});
+Then('deja una pausa de {int} segundo antes del dato', function (seg) {
+  assert.equal(this.guion.pausaCuriosidad, seg, `el guion tiene que pedir "pausaCuriosidad": ${seg}`);
+  const medida = sabias(this).sabias.pausaCuriosidad;
+  assert.ok(typeof medida === 'number' && Math.abs(medida - seg) <= 0.1, `la pausa medida en el audio es de ${medida} s`);
+});

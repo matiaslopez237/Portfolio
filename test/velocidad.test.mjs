@@ -2,7 +2,7 @@
 // acortarPausas trabaja sobre el audio crudo (PCM de 16 bits, un canal); la aceleración la hace ffmpeg (atempo).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { acortarPausas } from '../brand/instagram/reels/velocidad.mjs';
+import { acortarPausas, insertarPausa } from '../brand/instagram/reels/velocidad.mjs';
 
 const TASA = 8000;
 // arma un audio con tramos de [segundos, sonido?]: el sonido es un tono, el silencio son ceros
@@ -61,4 +61,34 @@ test('CA-17.8: las frases se ubican en orden y cada una dura algo (voz real del 
   const sin = p.find(w => w.texto === 'Sin'), numero = p.find(w => w.texto === 'número'), en = p.find(w => w.texto === 'En');
   assert.ok(numero.fin - sin.inicio > 0.5, `"Sin tener que buscar el número" dura ${(numero.fin - sin.inicio).toFixed(2)} s`);
   assert.ok(en.inicio > 6.6, `"En Hefesto" empieza en ${en.inicio} s y la última frase arranca después de la pausa de 0,67 s`);
+});
+
+// RN-19.8: pausa de curiosidad después de "¿Sabías que…?"
+const palabras = () => [
+  { texto: 'Sabías', inicio: 0, fin: 0.25 }, { texto: 'que', inicio: 0.3, fin: 0.5 },
+  { texto: 'Blockbuster', inicio: 0.7, fin: 1.2 },
+];
+
+test('CA-19.7: un silencio natural de 0,2 s después de "¿Sabías que?" se estira a 1 s y las palabras de después se corren', () => {
+  const pcm = audio([[0.5, 1], [0.2, 0], [0.5, 1]]);
+  const r = insertarPausa({ pcm, tasa: TASA }, palabras(), 2, 1.0);
+  assert.ok(Math.abs(dur(r.pcm) - 2.0) < 0.03, `dura ${dur(r.pcm).toFixed(3)} s`);
+  assert.ok(Math.abs(r.pausa - 1.0) < 0.05, `pausa ${r.pausa.toFixed(3)} s`);
+  assert.ok(Math.abs(r.palabras[2].inicio - 1.5) < 0.05, `la tercera palabra arranca a los ${r.palabras[2].inicio} s`);
+  assert.equal(r.palabras[1].fin, 0.5, 'las palabras de antes no se mueven');
+});
+
+test('CA-19.7: si ya había una pausa de 1 s o más, no se agrega nada', () => {
+  const pcm = audio([[0.5, 1], [1.2, 0], [0.5, 1]]);
+  const p = [{ texto: 'Sabías', inicio: 0, fin: 0.25 }, { texto: 'que', inicio: 0.3, fin: 0.5 }, { texto: 'Blockbuster', inicio: 1.7, fin: 2.2 }];
+  const r = insertarPausa({ pcm, tasa: TASA }, p, 2, 1.0);
+  assert.equal(r.pcm.length, pcm.length);
+  assert.ok(r.pausa >= 1.0);
+});
+
+test('CA-19.7: si las palabras vienen pegadas (sin silencio), se mete la pausa entera', () => {
+  const pcm = audio([[1.2, 1]]);
+  const r = insertarPausa({ pcm, tasa: TASA }, palabras(), 2, 1.0);
+  assert.ok(Math.abs(dur(r.pcm) - 2.2) < 0.03, `dura ${dur(r.pcm).toFixed(3)} s`);
+  assert.ok(Math.abs(r.pausa - 1.0) < 0.05);
 });
