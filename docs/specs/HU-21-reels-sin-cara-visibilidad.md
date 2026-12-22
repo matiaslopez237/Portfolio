@@ -22,6 +22,7 @@
 | B | Proceso en pantalla | Time-lapse de una web pasando de la página en blanco a publicada, con una frase como "Una web para un consultorio, en 30 segundos" |
 | C | Antes y después con cliente real | La web o la situación de antes contra la nueva, grabada en tamaño celular (herramienta de HU-17) |
 | D | "¿Sabías que…?" con historia | Como el R11: dato con fuente, contado en 8 a 10 líneas (HU-19) |
+| E | Tensión y giro | De 15 a 20 s, animado en 2D con la mascota: una escena cotidiana que está por salir mal (con sonido que la acompaña), un corte seco con una frase que la conecta con tener o no tener web, y el cierre fijo con WhatsApp. Es una metáfora, no lleva dato con fuente |
 
 La mascota Hefesto puede aparecer en el cierre de cualquiera.
 
@@ -33,6 +34,8 @@ La mascota Hefesto puede aparecer en el cierre de cualquiera.
 | 3 (4–10/01) | R14 · rehacer R4 con arranque nuevo (A) | R15 · proceso en pantalla de otro rubro (B) |
 | 4 (11–17/01) | R16 · "¿Sabías que?" con otro dato aprobado (D) | R17 · antes y después de otro cliente, con permiso (C) |
 | Revisión | Lunes 19/01 | — |
+
+**Formato E (se suma el 2026-12-22):** un reel de prueba, **R18 · Tensión y giro**, el viernes 9/01 (semana 3, entre los dos reels de la semana). Es una sola prueba: no puede declararse ganador (ver casos límite) y sirve para ver si merece repetirse.
 
 El R5 (antes y después de Quiropraxia Cipolletti, 27/12) ya estaba en el calendario y cuenta como segundo reel de C de la semana 1. Los carruseles siguen como están en `calendario.md`.
 
@@ -46,6 +49,8 @@ El R5 (antes y después de Quiropraxia Cipolletti, 27/12) ya estaba en el calend
 - **RN-21.7 (cómo se mide):** cada lunes, con Buzzfy, por reel: abandono, tiempo visto, compartidos, guardados y vistas. En la cuenta: alcance de no seguidores, visitas al perfil, toques al link y **seguidores nuevos que Matias no conoce** (se cuentan a mano). Se registra en `brand/instagram/estrategia/seguimiento.md`.
 - **RN-21.8 (los 21 seguidores):** se anotan como "círculo cercano" y no cuentan como señal de que el contenido funciona.
 - **RN-21.9 (perfil):** Matias, a mano en la app, revisa el nombre del perfil (palabra clave), la bio, las publicaciones fijadas y los destacados. Claude no toca la cuenta (CLAUDE.md, regla 5).
+
+- **RN-21.10 (formato E):** la escena y la metáfora son propias: no se copian escenas de otros reels (referencias vistas el 2026-12-22: una agencia con un enchufe y un video de un huevo). Nada se ofrece gratis ni con descuento. Si el cierre menciona la consulta, dice que es **sin cargo**, como definió Matias. Sigue RN-21.1 a RN-21.3 (sin cara, arranque con texto en el cuadro 0, cierre con CTA fijo).
 
 ## Fuera de alcance
 - Grabarse en cámara.
@@ -62,7 +67,7 @@ El R5 (antes y después de Quiropraxia Cipolletti, 27/12) ya estaba en el calend
 ## Criterios de aceptación
 | CA | Dado / cuando / entonces | Se verifica con |
 | --- | --- | --- |
-| CA-21.1 | Dado `calendario.md`, entonces hay 8 reels de las semanas 1 a 4 con su formato (A, B, C o D), dos de cada uno | Chequeo en `scripts/check.mjs` |
+| CA-21.1 | Dado `calendario.md`, entonces hay 9 reels de las semanas 1 a 4 con su formato (A, B, C, D o E): dos de cada uno de A a D y uno de E | Chequeo en `scripts/check.mjs` |
 | CA-21.2 | Dado cada reel nuevo en `guiones.json`, entonces su primera línea tiene texto en pantalla desde el cuadro 0 | Chequeo en `scripts/check.mjs` |
 | CA-21.3 | Dado el cierre de cada reel nuevo, entonces tiene el CTA fijo y pide compartir o seguir | Chequeo en `scripts/check.mjs` |
 | CA-21.4 | Dado el registro `seguimiento.md`, entonces tiene la línea base del 2026-12-20 y una fila por semana con las medidas de RN-21.7 | Chequeo en `scripts/check.mjs` |
@@ -84,3 +89,4 @@ El R5 (antes y después de Quiropraxia Cipolletti, 27/12) ya estaba en el calend
 ## Historial
 - 2026-12-20: creada. Pedido de Matias: aumentar al máximo la visibilidad y los seguidores, sin grabarse. Se revisaron las estadísticas con Buzzfy y se investigaron formatos sin cara.
 - 2026-12-20: aprobada por Matias. Las 4 preguntas abiertas quedan sin respuesta: se usan 2 reels por semana, sin meta numérica de abandono (se mide contra la línea base) y los clientes se consultan al armar cada caso C.
+- 2026-12-22: se suma el formato E "Tensión y giro" (R18, 9/01) a pedido de Matias, a partir de dos reels de referencia. Matias aclara que no ofrece nada gratis y que la consulta es sin cargo (RN-21.10). CA-21.1 pasa de 8 a 9 reels.
