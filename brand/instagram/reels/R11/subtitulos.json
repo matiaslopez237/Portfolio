@@ -1,74 +1,81 @@
 {
- "total": 20.85,
+ "total": 21.76,
  "voz": 0.3,
- "cierre": 17.650000000000002,
+ "cierre": 18.560000000000002,
  "primeraLinea": {
   "ini": 0.3,
-  "fin": 1.778
+  "fin": 0.688
  },
  "sabias": {
   "preguntaCuadro0": 1,
   "movimiento": true,
-  "datoDesde": 4.9
+  "datoDesde": 6.087,
+  "pausaCuriosidad": 1
  },
  "chunks": [
   {
    "ini": 0,
-   "fin": 1.858,
-   "palabras": 6,
-   "texto": "¿Sabías que Blockbuster pudo comprar Netflix?"
+   "fin": 1.501,
+   "palabras": 2,
+   "texto": "¿Sabías que…?"
   },
   {
-   "ini": 1.858,
-   "fin": 4.76,
+   "ini": 1.501,
+   "fin": 3.0829999999999997,
+   "palabras": 4,
+   "texto": "Blockbuster pudo comprar Netflix."
+  },
+  {
+   "ini": 3.0829999999999997,
+   "fin": 5.888,
    "palabras": 14,
    "texto": "En el año 2000, Netflix era una empresa chica que alquilaba DVD por correo."
   },
   {
-   "ini": 4.76,
-   "fin": 7.527,
+   "ini": 5.888,
+   "fin": 8.945,
    "palabras": 12,
    "texto": "Sus fundadores le ofrecieron vendérsela a Blockbuster por 50 millones de dólares."
   },
   {
-   "ini": 7.527,
-   "fin": 9.028,
+   "ini": 8.945,
+   "fin": 10.446,
    "palabras": 7,
    "texto": "El director de Blockbuster dijo que no:"
   },
   {
-   "ini": 9.028,
-   "fin": 10.529,
+   "ini": 10.446,
+   "fin": 11.947,
    "palabras": 8,
    "texto": "creía que la fiebre de internet era exagerada."
   },
   {
-   "ini": 10.529,
-   "fin": 12.03,
+   "ini": 11.947,
+   "fin": 13.447999999999999,
    "palabras": 9,
    "texto": "Años después, Netflix pasó a valer más de 150."
   },
   {
-   "ini": 12.03,
-   "fin": 13.804,
+   "ini": 13.447999999999999,
+   "fin": 14.952,
    "palabras": 4,
    "texto": "000 millones de dólares."
   },
   {
-   "ini": 13.804,
-   "fin": 15.998000000000001,
+   "ini": 14.952,
+   "fin": 17.089,
    "palabras": 10,
    "texto": "Y Blockbuster pasó de 9. 000 tiendas a una sola."
   },
   {
-   "ini": 15.998000000000001,
-   "fin": 17.499000000000002,
+   "ini": 17.089,
+   "fin": 18.59,
    "palabras": 8,
    "texto": "Tu negocio también tiene que estar en internet."
   },
   {
-   "ini": 17.499000000000002,
-   "fin": 20.384999999999998,
+   "ini": 18.59,
+   "fin": 21.503999999999998,
    "palabras": 12,
    "texto": "No te quedes afuera. En Hefesto Webs forjamos tu página a medida."
   }

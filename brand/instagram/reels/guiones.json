@@ -439,12 +439,15 @@
    "cola": 0.6,
    "lineas": [
     {
-     "texto": "¿Sabías que Blockbuster pudo comprar Netflix?",
-     "marca": "Netflix",
+     "texto": "¿Sabías que…?",
      "escena": {
       "tipo": "pregunta",
       "icono": "cassette"
      }
+    },
+    {
+     "texto": "Blockbuster pudo comprar Netflix.",
+     "marca": "Netflix"
     },
     {
      "texto": "En el año 2000, Netflix era una empresa chica que alquilaba DVD por correo.",
@@ -505,7 +508,8 @@
       "tipo": "cierre"
      }
     }
-   ]
+   ],
+   "pausaCuriosidad": 1
   }
  ]
 }
