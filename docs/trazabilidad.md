@@ -152,6 +152,7 @@ Historia → Spec → Criterio → Cómo se verifica → Estado. Generada con la
 | HU-19 | CA-19.4 | Escenario BDD + test (node) | ✓ | `subtitulos.json` (datoDesde, cierre) |
 | HU-19 | CA-19.5 | Escenario BDD | ✓ | `brand/instagram/textos.md` (línea "Fuente:") |
 | HU-19 | CA-19.6 | Checklist (firma Matias) | pendiente | `R9` a `R11` |
+| HU-19 | CA-19.7 | Escenario BDD + test (node) `test/velocidad.test.mjs` | ✓ | `insertarPausa` en `velocidad.mjs` · `subtitulos.json` › `sabias.pausaCuriosidad` · `R11` (el R9 y el R10 salieron antes de la regla) |
 | HU-20 | CA-20.1 | Chequeo `scripts/check.mjs` | ✓ | `npm run check` · `CNAME` |
 | HU-20 | CA-20.2 | Chequeo `scripts/check.mjs` | ✓ | `npm run check` · `index.html` (canonical, Open Graph, JSON-LD) |
 | HU-20 | CA-20.3 | Chequeo `scripts/check.mjs` | ✓ | `npm run check` · `sitemap.xml` |
