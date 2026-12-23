@@ -1,0 +1,156 @@
+{
+ "total": 16.507,
+ "voz": 0.3,
+ "cierre": 12.733,
+ "primeraLinea": {
+  "ini": 0.3,
+  "fin": 2.784
+ },
+ "tension": {
+  "textoCuadro0": 1,
+  "movimiento": true,
+  "giroGolpe": 9.588
+ },
+ "sfx": [
+  {
+   "t": 0.3,
+   "tipo": "tecla"
+  },
+  {
+   "t": 0.363,
+   "tipo": "tecla"
+  },
+  {
+   "t": 0.426,
+   "tipo": "tecla"
+  },
+  {
+   "t": 0.489,
+   "tipo": "tecla"
+  },
+  {
+   "t": 0.553,
+   "tipo": "tecla"
+  },
+  {
+   "t": 0.616,
+   "tipo": "tecla"
+  },
+  {
+   "t": 0.679,
+   "tipo": "tecla"
+  },
+  {
+   "t": 0.742,
+   "tipo": "tecla"
+  },
+  {
+   "t": 0.805,
+   "tipo": "tecla"
+  },
+  {
+   "t": 0.868,
+   "tipo": "tecla"
+  },
+  {
+   "t": 0.932,
+   "tipo": "tecla"
+  },
+  {
+   "t": 0.995,
+   "tipo": "tecla"
+  },
+  {
+   "t": 1.058,
+   "tipo": "tecla"
+  },
+  {
+   "t": 1.121,
+   "tipo": "tecla"
+  },
+  {
+   "t": 1.184,
+   "tipo": "tecla"
+  },
+  {
+   "t": 1.247,
+   "tipo": "tecla"
+  },
+  {
+   "t": 1.311,
+   "tipo": "tecla"
+  },
+  {
+   "t": 1.374,
+   "tipo": "tecla"
+  },
+  {
+   "t": 1.437,
+   "tipo": "tecla"
+  },
+  {
+   "t": 7.907,
+   "tipo": "whoosh"
+  },
+  {
+   "t": 9.588,
+   "tipo": "golpe"
+  },
+  {
+   "t": 10.02,
+   "tipo": "whoosh"
+  },
+  {
+   "t": 11.35,
+   "tipo": "campana"
+  },
+  {
+   "t": 12.733,
+   "tipo": "whoosh"
+  }
+ ],
+ "chunks": [
+  {
+   "ini": 0,
+   "fin": 2.864,
+   "palabras": 11,
+   "texto": "Es de noche y alguien busca tu negocio en el celular."
+  },
+  {
+   "ini": 2.864,
+   "fin": 4.425,
+   "palabras": 6,
+   "texto": "Escribe, espera… y no aparece nada."
+  },
+  {
+   "ini": 4.425,
+   "fin": 6.203,
+   "palabras": 8,
+   "texto": "Prueba con otro. Y vos ni te enterás."
+  },
+  {
+   "ini": 6.203,
+   "fin": 7.747,
+   "palabras": 8,
+   "texto": "Mientras tanto, vos estás atendiendo a otro cliente."
+  },
+  {
+   "ini": 7.747,
+   "fin": 9.839,
+   "palabras": 9,
+   "texto": "Para esa persona, tu negocio tiene la persiana baja."
+  },
+  {
+   "ini": 9.839,
+   "fin": 12.556000000000001,
+   "palabras": 9,
+   "texto": "Una página web la deja levantada las 24 horas."
+  },
+  {
+   "ini": 12.556000000000001,
+   "fin": 15.907000000000002,
+   "palabras": 11,
+   "texto": "Que te encuentren. En Hefesto Webs forjamos tu página a medida."
+  }
+ ]
+}

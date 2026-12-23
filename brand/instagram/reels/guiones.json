@@ -510,6 +510,65 @@
     }
    ],
    "pausaCuriosidad": 1
+  },
+  {
+   "id": "R18",
+   "titulo": "Tensión y giro: la persiana baja",
+   "formato": "tension",
+   "clave": "página web",
+   "voz": "gemini:Algenib",
+   "velocidad": 1.5,
+   "inicioVoz": 0.3,
+   "cola": 1,
+   "lineas": [
+    {
+     "texto": "Es de noche y alguien busca tu negocio en el celular.",
+     "marca": "noche",
+     "escena": {
+      "tipo": "busqueda",
+      "texto": "negocio cerca de mí",
+      "en": "nada",
+      "linea": 2
+     }
+    },
+    {
+     "texto": "Escribe, espera… y no aparece nada.",
+     "marca": "nada"
+    },
+    {
+     "texto": "Prueba con otro. Y vos ni te enterás.",
+     "marca": "enterás"
+    },
+    {
+     "texto": "Mientras tanto, vos estás atendiendo a otro cliente.",
+     "marca": "atendiendo"
+    },
+    {
+     "texto": "Para esa persona, tu negocio tiene la persiana baja.",
+     "marca": "baja",
+     "escena": {
+      "tipo": "persiana",
+      "estado": "baja",
+      "en": "baja"
+     }
+    },
+    {
+     "texto": "Una página web la deja levantada las 24 horas.",
+     "marca": "levantada 24",
+     "escena": {
+      "tipo": "persiana",
+      "estado": "sube",
+      "en": "levantada"
+     }
+    },
+    {
+     "texto": "Que te encuentren. En Hefesto Webs forjamos tu página a medida.",
+     "marca": "Hefesto",
+     "escena": {
+      "tipo": "cierre"
+     }
+    }
+   ]
   }
  ]
 }

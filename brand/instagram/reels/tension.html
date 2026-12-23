@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Reel Tensión y giro · Hefesto Webs</title>
+<!--
+  Plantilla de los reels formato E "Tensión y giro" (HU-21), con animación 2D plana. La maneja render.mjs cuando el reel tiene
+  "formato": "tension": inyecta el guion y los tiempos de la voz con window.armar(datos) y dibuja cada cuadro con window.cuadro(t).
+  Comparte con sabias.html el fondo, los subtítulos y el cierre. 1080×1920, subtítulos arriba (zona segura desde y=250), escena en el medio.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1b2128; }
+  body { font-family: 'Public Sans', sans-serif; -webkit-font-smoothing: antialiased; color: #eef1f4; }
+  .cond { font-family: 'Archivo', sans-serif; font-variation-settings: "wdth" 70; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; }
+  em { font-style: normal; color: #ff7a1a; }
+  #escena { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(1200px 900px at 50% 62%, #2a333d 0%, #1b2128 70%); }
+  #formas { position: absolute; inset: 0; }
+  .marca { position: absolute; left: 70px; top: 120px; display: flex; gap: 14px; align-items: center; font-size: 38px; opacity: .9; }
+  .marca svg { width: 56px; height: 56px; }
+  .marca b { color: #9aa6b2; font-weight: 800; }
+  /* Subtítulos (como en los reels de Hefesto) */
+  #sub { position: absolute; left: 70px; right: 70px; top: 300px; text-align: center; font-size: 72px; line-height: 1.02; transform-origin: 50% 50%; }
+  #sub .w { color: rgba(238,241,244,.38); }
+  #sub .w.dicha { color: #eef1f4; }
+  #sub .w.dicha.m { color: #ff7a1a; text-shadow: 0 0 26px rgba(255,122,26,.55); }
+  #sub .w.m { color: rgba(255,122,26,.45); }
+  /* Escenario: todo lo que se anima va acá, entre y=600 y y=1560 */
+  .capa { position: absolute; left: 0; right: 0; top: 600px; height: 960px; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transform-origin: 50% 50%; }
+  /* Celular con la búsqueda */
+  .cel { width: 600px; height: 860px; border-radius: 64px; background: #eef1f4; border: 16px solid #2f3a45; box-shadow: 0 40px 70px rgba(0,0,0,.45); position: relative; overflow: hidden; color: #1b2128; }
+  .cel .barra { position: absolute; left: 36px; right: 36px; top: 70px; height: 96px; border-radius: 48px; background: #fff; border: 4px solid #cfd6dd; display: flex; align-items: center; padding: 0 28px; gap: 18px; font-size: 34px; font-weight: 700; white-space: nowrap; }
+  .cel .barra svg { width: 44px; height: 44px; flex: none; }
+  .cel .barra .cursor { display: inline-block; width: 4px; height: 44px; background: #ff7a1a; margin-left: -12px; }
+  .cel .rueda { position: absolute; left: 50%; top: 420px; width: 110px; height: 110px; margin-left: -55px; border-radius: 50%; border: 14px solid #cfd6dd; border-top-color: #ff7a1a; opacity: 0; }
+  .cel .vacio { position: absolute; left: 0; right: 0; top: 330px; text-align: center; opacity: 0; transform-origin: 50% 50%; }
+  .cel .vacio svg { width: 220px; height: 220px; }
+  .cel .vacio p { margin-top: 18px; font-size: 78px; line-height: .95; color: #5b6772; }
+  /* Local con persiana */
+  #persiana svg { width: 860px; height: 860px; overflow: visible; }
+  /* Cierre */
+  #cierre img { width: 430px; display: block; margin: 0 auto 26px; filter: drop-shadow(0 30px 40px rgba(27,33,40,.9)); }
+  #cierre h2 { font-size: 96px; line-height: .95; text-align: center; }
+  #cierre .num { margin-top: 22px; font-size: 96px; color: #ff7a1a; text-shadow: 0 0 30px rgba(255,122,26,.5); }
+  #cierre .usr { margin-top: 12px; font-size: 44px; font-weight: 700; }
+  #cierre .nota { margin-top: 10px; font-size: 34px; color: #9aa6b2; }
+</style>
+</head>
+<body>
+<div id="escena">
+  <canvas id="formas" width="1080" height="1920"></canvas>
+  <div class="marca cond"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L90 27 V73 L50 96 L10 73 V27 Z" fill="none" stroke="#eef1f4" stroke-width="6" stroke-linejoin="round"/><path d="M36 29 L26 39.5 L36 50 M64 29 L74 39.5 L64 50" fill="none" stroke="#eef1f4" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M55.5 26 L44.5 53" stroke="#ff7a1a" stroke-width="6.5" stroke-linecap="round"/><path d="M24 61 H76 V66.5 C70 67.5 65 69 61 71 V75 H66 V80.5 H34 V75 H39 V71 C35 69 30 67.5 24 65.5 Z" fill="#eef1f4"/></svg><span>Hefesto <b>Webs</b></span></div>
+  <div id="sub" class="cond"></div>
+
+  <div class="capa" id="busqueda"><div class="cel"><div class="barra"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#5b6772" stroke-width="5"/><path d="M30 30 L42 42" stroke="#5b6772" stroke-width="5" stroke-linecap="round"/></svg><span id="tipeo"></span><span class="cursor" id="cursor"></span></div><div class="rueda" id="rueda"></div><div class="vacio" id="vacio"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="none" stroke="#9aa6b2" stroke-width="10"/><path d="M75 75 L105 105" stroke="#9aa6b2" stroke-width="12" stroke-linecap="round"/><path d="M38 38 L62 62 M62 38 L38 62" stroke="#e5484d" stroke-width="9" stroke-linecap="round"/></svg><p class="cond">Sin resultados</p></div></div></div>
+  <div class="capa" id="persiana"><svg viewBox="0 0 400 400" aria-hidden="true">
+    <defs><clipPath id="hueco"><rect x="30" y="178" width="340" height="206"/></clipPath>
+      <pattern id="lamas" width="10" height="14" patternUnits="userSpaceOnUse"><rect width="10" height="14" fill="#9aa6b2"/><rect y="11" width="10" height="3" fill="#6f7c89"/></pattern></defs>
+    <rect x="20" y="64" width="360" height="326" rx="10" fill="#2f3a45"/>
+    <rect id="cartelFondo" x="70" y="72" width="260" height="58" rx="12" fill="#1b2128" stroke="#ff7a1a" stroke-width="4"/>
+    <text id="cartel" x="200" y="112" text-anchor="middle" class="cond" font-size="38" fill="#ff7a1a">ABIERTO</text>
+    <path d="M10 138 H390 V176 Q372 192 354 176 Q336 192 318 176 Q300 192 282 176 Q264 192 246 176 Q228 192 210 176 Q192 192 174 176 Q156 192 138 176 Q120 192 102 176 Q84 192 66 176 Q48 192 30 176 L10 176 Z" fill="#ff7a1a"/>
+    <path d="M10 138 H70 L58 176 H10 Z M130 138 H190 L178 176 H130 Z M250 138 H310 L298 176 H250 Z" fill="#eef1f4" opacity=".92"/>
+    <rect x="42" y="196" width="196" height="178" rx="8" fill="#3c4957"/><rect id="luz" x="42" y="196" width="196" height="178" rx="8" fill="#ffb45e" opacity="0"/>
+    <rect x="262" y="196" width="96" height="178" rx="8" fill="#3c4957"/><circle cx="342" cy="288" r="5" fill="#ff7a1a"/>
+    <g clip-path="url(#hueco)"><g id="persianaG"><rect x="30" y="178" width="340" height="206" fill="url(#lamas)"/><rect x="30" y="372" width="340" height="12" rx="4" fill="#6f7c89"/><rect x="190" y="352" width="20" height="8" rx="3" fill="#2f3a45"/></g></g>
+  </svg></div>
+  <div class="capa" id="cierre"><img src="../recursos/logo-3d.webp" alt="" /><h2 class="cond">Escribime por <em>WhatsApp</em></h2><p class="num cond">260 466-1138</p><p class="usr">@hefestowebs</p><p class="nota">La consulta es sin costo.</p></div>
+</div>
+<script src="sabias.js"></script>
+<script src="tension.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9ñ]/g, '');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const tramo = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (t) => 1 - Math.pow(1 - t, 3);
+// rebote al entrar (pasa un poco de 1 y vuelve)
+const pop = (t) => { t = clamp(t); const c = 1.70158 * 1.4; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+const CTA_MIN = 3.2;   // el cierre queda al menos 3,2 s (CA-19.4)
+let D, palabras, chunks, plan, total, VOZ, cierreIni, fx;
+
+window.armar = async (datos) => {
+  D = datos; palabras = datos.palabras; VOZ = datos.reel.inicioVoz ?? 0.3;
+  const T = window.Tension, tiempos = [], lineaPal = [];
+  let k = 0; chunks = [];
+  for (const linea of datos.reel.lineas) {
+    const k0 = k, frases = linea.texto.match(/[^.?!:]+[.?!:]?/g).map(x => x.trim()).filter(Boolean);
+    let bloque = [];
+    const cerrar = () => { if (bloque.length) { chunks.push({ palabras: bloque, marca: linea.marca }); bloque = []; } };
+    for (const fr of frases) {
+      const toks = fr.split(/\s+/);
+      if (bloque.length + toks.length > 12) cerrar();
+      for (const tok of toks) { const p = palabras[k++]; bloque.push({ txt: tok, ini: p.inicio + VOZ, fin: p.fin + VOZ }); }
+    }
+    cerrar();
+    const dichas = palabras.slice(k0, k);
+    lineaPal.push(linea.texto.split(/\s+/).map((w, j) => ({ txt: w, ini: dichas[j].inicio + VOZ })));
+    tiempos.push({ ini: dichas[0].inicio + VOZ, fin: dichas.at(-1).fin + VOZ, ...(linea.escena ? { escena: { ...linea.escena } } : {}) });
+  }
+  if (k !== palabras.length) throw new Error(`el guion tiene ${k} palabras y la voz ${palabras.length}`);
+  // cuándo se dice la palabra "en" de cada escena (en segundos del video)
+  tiempos.forEach((l, i) => { const e = l.escena; if (e?.en) { const w = lineaPal[(e.linea ?? i + 1) - 1].find(w => T.norm(w.txt) === T.norm(e.en)); e.enAbs = w.ini; } });
+  tiempos.forEach((l, i) => { l.fin = tiempos[i + 1]?.ini ?? l.fin + 0.5; });
+  plan = window.Sabias.planEscenas(tiempos);
+  // subtítulos: la primera frase ya está en el cuadro 0; cada uno queda 1,5 s o más
+  chunks.forEach((c, i) => { c.ini = i ? Math.max(c.palabras[0].ini - 0.35, chunks[i - 1].palabras.at(-1).fin + 0.08, chunks[i - 1].ini + 1.501) : 0; });
+  chunks.forEach((c, i) => { c.fin = chunks[i + 1]?.ini ?? Math.max(c.palabras.at(-1).fin + 0.4, c.ini + 1.501); });
+  cierreIni = plan.find(p => p.escena?.tipo === 'cierre').desde;
+  total = Math.max(palabras.at(-1).fin + VOZ + (datos.reel.cola ?? 0.6), chunks.at(-1).fin, cierreIni + CTA_MIN);
+  fx = T.efectos(plan);
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  await document.fonts.ready;
+  // medidas para los escenarios (CA-21.2)
+  window.cuadro(0); const textoCuadro0 = +$('sub').style.opacity, tipeo0 = $('tipeo').textContent;
+  window.cuadro(0.8); const movimiento = $('tipeo').textContent !== tipeo0;
+  const giro = plan.find(p => p.escena?.tipo === 'persiana' && p.escena.estado === 'baja');
+  return { total, voz: VOZ, cierre: cierreIni, primeraLinea: { ini: tiempos[0].ini, fin: palabras[datos.reel.lineas[0].texto.split(/\s+/).length - 1].fin + VOZ },
+    tension: { textoCuadro0, movimiento, giroGolpe: giro ? +giro.escena.enAbs.toFixed(3) : null },
+    sfx: fx,
+    chunks: chunks.map(c => ({ ini: c.ini, fin: c.fin, palabras: c.palabras.length, texto: c.palabras.map(w => w.txt).join(' ') })) };
+};
+
+// Fondo: formas planas que flotan despacio (siempre hay algo moviéndose)
+function fondo(t) {
+  const g = $('formas').getContext('2d'); g.clearRect(0, 0, 1080, 1920);
+  const formas = [[160, 1500, 90, 0], [930, 820, 60, 1], [880, 1640, 120, 2], [120, 700, 46, 3], [600, 1780, 70, 1]];
+  formas.forEach(([x, y, r, tipo], i) => {
+    const dx = Math.sin(t * 0.6 + i) * 30, dy = Math.cos(t * 0.5 + i * 2) * 26, rot = t * 0.3 + i;
+    g.save(); g.translate(x + dx, y + dy); g.rotate(rot); g.globalAlpha = 0.12;
+    g.fillStyle = i % 2 ? '#ff7a1a' : '#9aa6b2';
+    if (tipo === 0) { g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fill(); }
+    else if (tipo === 1) { g.fillRect(-r / 2, -r / 2, r, r); }
+    else if (tipo === 2) { g.beginPath(); g.moveTo(0, -r); g.lineTo(r * 0.87, r / 2); g.lineTo(-r * 0.87, r / 2); g.closePath(); g.fill(); }
+    else { g.lineWidth = 10; g.strokeStyle = g.fillStyle; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke(); }
+    g.restore();
+  });
+}
+
+// Una capa entra con rebote (0,35 s) y sale achicándose (0,2 s) cuando cambia la escena
+function capa(id, visible, tEnEscena, tSale, primera) {
+  const e = $(id);
+  if (!visible) { e.style.opacity = 0; return; }
+  if (primera && tSale === null) { e.style.opacity = 1; e.style.transform = 'none'; return; }   // la primera escena ya está en el cuadro 0
+  const entra = pop(tramo(tEnEscena, 0, 0.35)), sale = tSale === null ? 0 : tramo(tSale, 0, 0.2);
+  e.style.opacity = clamp(tramo(tEnEscena, 0, 0.12) * (1 - sale));
+  e.style.transform = `scale(${(0.6 + 0.4 * entra) * (1 - 0.15 * sale)})`;
+}
+
+// Una capa entra con rebote (0,35 s) y sale achicándose (0,2 s) cuando cambia la escena
+function capa(id, visible, tEnEscena, tSale, primera) {
+  const e = $(id);
+  if (!visible) { e.style.opacity = 0; return; }
+  if (primera && tSale === null) { e.style.opacity = 1; e.style.transform = 'none'; return; }   // la primera escena ya está en el cuadro 0
+  const entra = pop(tramo(tEnEscena, 0, 0.35)), sale = tSale === null ? 0 : tramo(tSale, 0, 0.2);
+  e.style.opacity = clamp(tramo(tEnEscena, 0, 0.12) * (1 - sale));
+  e.style.transform = `scale(${(0.6 + 0.4 * entra) * (1 - 0.15 * sale)})`;
+}
+
+window.cuadro = (t) => {
+  fondo(t);
+  const T = window.Tension;
+  const ahora = window.Sabias.escenaEn(plan, t), e = ahora.escena, tipo = e?.tipo, te = ahora.t;
+  const prox = plan.find(p => p.desde > ahora.desde), tSale = prox && t > prox.desde - 0.2 ? t - (prox.desde - 0.2) : null;
+  for (const id of ['busqueda', 'persiana', 'cierre']) capa(id, id === tipo, te, tSale, ahora.desde === 0);
+  if (tipo === 'busqueda') {
+    // se escribe la búsqueda, rueda la espera y al decir la palabra aparece "Sin resultados"
+    const chars = [...e.texto], n = Math.floor(chars.length * tramo(te, T.TECLEO.ini, T.TECLEO.fin));
+    $('tipeo').textContent = chars.slice(0, n).join('');
+    $('cursor').style.opacity = Math.floor(te * 3) % 2 ? 0.2 : 1;
+    const enT = e.enAbs - ahora.desde, espera = te > T.TECLEO.fin + 0.1 && te < enT;
+    $('rueda').style.opacity = espera ? 1 : 0; $('rueda').style.transform = `rotate(${(te * 420).toFixed(1)}deg)`;
+    const v = pop(tramo(te, enT, enT + 0.35));
+    $('vacio').style.opacity = te >= enT ? 1 : 0; $('vacio').style.transform = `scale(${(0.5 + 0.5 * v).toFixed(3)}) rotate(${(Math.sin(te * 40) * 4 * (1 - tramo(te, enT, enT + 0.6))).toFixed(2)}deg)`;
+  }
+  if (tipo === 'persiana') {
+    const enT = e.enAbs - ahora.desde, G = $('persianaG'), cartel = $('cartel'), fondoC = $('cartelFondo'), luz = $('luz');
+    let p, cerrado;   // p: 0 = persiana arriba, 1 = abajo
+    if (e.estado === 'baja') {
+      const c = tramo(te, enT - T.CAIDA, enT); p = c * c * c;                               // cae acelerando y golpea al decir la palabra
+      cerrado = te >= enT;
+    } else {
+      const c = tramo(te, enT - T.SUBIDA, enT); p = 1 - ease(c);                            // sube y al llegar se prende el cartel
+      cerrado = te < enT;
+    }
+    const rebote = e.estado === 'baja' && te >= enT ? Math.exp(-(te - enT) * 9) * Math.sin((te - enT) * 38) * 10 : 0;
+    G.setAttribute('transform', `translate(0 ${(-206 * (1 - p) + rebote).toFixed(2)})`);
+    cartel.textContent = cerrado ? 'CERRADO' : (e.estado === 'sube' ? 'ABIERTO 24 HS' : 'ABIERTO');
+    cartel.setAttribute('fill', cerrado ? '#e5484d' : '#ff7a1a'); cartel.setAttribute('font-size', !cerrado && e.estado === 'sube' ? 30 : 38);
+    fondoC.setAttribute('stroke', cerrado ? '#e5484d' : '#ff7a1a');
+    const brillo = e.estado === 'sube' && te >= enT ? 0.32 + 0.08 * Math.sin((te - enT) * 6) : 0;
+    luz.setAttribute('opacity', brillo.toFixed(3)); cartel.style.filter = brillo ? 'drop-shadow(0 0 10px rgba(255,122,26,.9))' : 'none';
+    // sacudón al golpear
+    $('persiana').querySelector('svg').style.transform = e.estado === 'baja' && te >= enT && te < enT + 0.4 ? `translate(${(Math.sin(te * 90) * 16 * (1 - tramo(te, enT, enT + 0.4))).toFixed(1)}px, ${(Math.sin(te * 70) * 10 * (1 - tramo(te, enT, enT + 0.4))).toFixed(1)}px)` : 'none';
+  }
+  if (tipo === 'cierre') {
+    const img = $('cierre').querySelector('img');
+    img.style.transform = `scale(${pop(tramo(te, 0, 0.4)).toFixed(3)}) rotate(${(Math.sin(te * 2) * 2).toFixed(2)}deg)`;
+  }
+  // subtítulos
+  const c = chunks.find(c => t >= c.ini && t < c.fin), sub = $('sub');
+  if (c) {
+    const marca = (c.marca || '').split(' ').map(norm);
+    sub.innerHTML = c.palabras.map(w => `<span class="w${t >= w.ini ? ' dicha' : ''}${marca.includes(norm(w.txt)) ? ' m' : ''}">${w.txt}</span>`).join(' ');
+    sub.style.opacity = 1;
+  } else sub.style.opacity = 0;
+};
+</script>
+</body>
+</html>

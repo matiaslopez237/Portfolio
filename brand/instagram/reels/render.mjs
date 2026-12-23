@@ -20,7 +20,9 @@ let munecoReel;
 const { validarPantallas } = createRequire(import.meta.url)('./telefono.js');
 // HU-19: los reels "¿Sabías que…?" ("formato": "sabias") usan otra plantilla (sabias.html) y revisan sus escenas
 const SABIAS = reel.formato === 'sabias';
-try { munecoReel = validarGuion(reel); validarPantallas(reel); if (SABIAS) createRequire(import.meta.url)('./sabias.js').validarEscenas(reel); } catch (e) { console.error('✗ ' + e.message); process.exit(1); }
+// HU-21: los reels formato E "Tensión y giro" ("formato": "tension") usan tension.html, revisan sus escenas y mezclan efectos de sonido
+const TENSION = reel.formato === 'tension';
+try { munecoReel = validarGuion(reel); validarPantallas(reel); if (SABIAS) createRequire(import.meta.url)('./sabias.js').validarEscenas(reel); if (TENSION) createRequire(import.meta.url)('./tension.js').validarEscenas(reel); } catch (e) { console.error('✗ ' + e.message); process.exit(1); }
 const dir = ruta(`${id}/`);
 // HU-17: si el reel muestra un sitio real, se graba en tamaño celular (una vez; con --sitio se vuelve a grabar)
 let sitio = null;
@@ -106,7 +108,7 @@ const puerto = srv.address().port;
 const FPS = 30;
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-await p.goto(`http://localhost:${puerto}/reels/${SABIAS ? 'sabias' : 'reel'}.html`, { waitUntil: 'networkidle' });
+await p.goto(`http://localhost:${puerto}/reels/${SABIAS ? 'sabias' : TENSION ? 'tension' : 'reel'}.html`, { waitUntil: 'networkidle' });
 const info = await p.evaluate((d) => window.armar(d), datos);
 if (pausaMedida !== null && info.sabias) info.sabias.pausaCuriosidad = +pausaMedida.toFixed(2);
 writeFileSync(dir + 'subtitulos.json', JSON.stringify(info, null, 1));
@@ -125,7 +127,9 @@ if (munecoReel === 'v5') {
 }
 
 if (muestras) {
-  const tiempos = munecoReel === 'v5' ? [...info.chunks.map(c => +((c.ini + c.fin) / 2).toFixed(1)), ...(info.golpe ? [info.golpe - 0.2, info.golpe + 0.08] : [])] : [0.5, 3.2, 10, ...(info.golpe ? [info.golpe - 0.2, info.golpe + 0.08] : []), info.total - 1];
+  // --t=2.5,5,9.8: saca las muestras en esos segundos (para revisar un momento puntual)
+  const pedidos = process.argv.find(a => a.startsWith('--t='))?.slice(4).split(',').map(Number).filter(Number.isFinite);
+  const tiempos = pedidos?.length ? pedidos : munecoReel === 'v5' ? [...info.chunks.map(c => +((c.ini + c.fin) / 2).toFixed(1)), ...(info.golpe ? [info.golpe - 0.2, info.golpe + 0.08] : [])] : [0.5, 3.2, 10, ...(info.golpe ? [info.golpe - 0.2, info.golpe + 0.08] : []), info.total - 1];
   // Se borran las muestras anteriores (si no, quedan mezcladas capturas de otra versión)
   for (const f of readdirSync(dir)) if (/^muestra-.*.png$/.test(f)) rmSync(dir + f);
   // (se espera un cuadro de pantalla: si no, el canvas del muñeco puede salir con la pose del cuadro anterior)
@@ -139,8 +143,16 @@ if (muestras) {
 }
 
 const total = Math.ceil(info.total * FPS);
-const ff = spawn(ffmpeg, ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-itsoffset', String(info.voz), '-i', vozFinal,
-  '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'medium', '-crf', '21', '-c:a', 'aac', '-b:a', '160k',
+// HU-21: efectos de sonido (sintetizados en sfx.mjs) mezclados con la voz
+let entradaSfx = [], mezcla = ['-map', '1:a'];
+if (info.sfx?.length) {
+  const { mezclarEfectos, TASA } = await import('./sfx.mjs');
+  writeFileSync(dir + 'sfx.pcm', mezclarEfectos(info.sfx, info.total));
+  entradaSfx = ['-f', 's16le', '-ar', String(TASA), '-ac', '1', '-i', dir + 'sfx.pcm'];
+  mezcla = ['-filter_complex', '[1:a]aresample=48000,apad[v];[2:a]aresample=48000,volume=0.9[s];[v][s]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]', '-map', '[a]'];
+}
+const ff = spawn(ffmpeg, ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-itsoffset', String(info.voz), '-i', vozFinal, ...entradaSfx,
+  '-map', '0:v', ...mezcla, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'medium', '-crf', '21', '-c:a', 'aac', '-b:a', '160k',
   '-t', (total / FPS).toFixed(2), '-movflags', '+faststart', dir + `${id}.mp4`], { stdio: ['pipe', 'ignore', 'inherit'] });
 for (let f = 0; f < total; f++) {
   await p.evaluate((x) => window.cuadro(x), f / FPS);
@@ -151,4 +163,5 @@ for (let f = 0; f < total; f++) {
 ff.stdin.end();
 await new Promise(r => ff.on('close', r));
 await b.close(); srv.close();
+if (existsSync(dir + 'sfx.pcm')) rmSync(dir + 'sfx.pcm');
 console.log(`✓ ${id}.mp4 (${(statSync(dir + `${id}.mp4`).size / 1048576).toFixed(1)} MB)`);
