@@ -178,10 +178,23 @@ export function alinear(texto, ener, fps = 30) {
  * y se compara con el guion. Devuelve { ok, escuchado } o { ok: null } si no se pudo verificar (sin cuota o sin clave).
  */
 const normal = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ ]/g, ' ').split(/\s+/).filter(Boolean);
-export async function verificarArranque({ pcm, tasa }, texto) {
+/**
+ * R18 (2026-12-23): Gemini también puede repetir una frase del guion (el reel salió con la frase de la persiana dos veces y
+ * la voz fuera de ritmo con la imagen). Compara lo que se oyó con el guion: si una tira de 5 palabras se oye más veces que
+ * en el guion, hay una repetición. Devuelve { repetido, frase }.
+ */
+export function hayRepeticion(escuchado, guion, n = 5) {
+  const cuenta = (palabras) => { const m = new Map(); for (let i = 0; i + n <= palabras.length; i++) { const k = palabras.slice(i, i + n).join(' '); m.set(k, (m.get(k) ?? 0) + 1); } return m; };
+  const dicho = cuenta(normal(escuchado)), esperado = cuenta(normal(guion));
+  for (const [k, veces] of dicho) if (veces >= 2 && veces > (esperado.get(k) ?? 0)) return { repetido: true, frase: k };
+  return { repetido: false, frase: '' };
+}
+
+// { completa: true } escucha todo el audio (hasta 2 min) y además de cómo arranca revisa que no haya frases repetidas
+export async function verificarArranque({ pcm, tasa }, texto, { completa = false } = {}) {
   if (!hayClave()) return { ok: null, escuchado: '' };
   try {
-    const diez = pcm.subarray(0, Math.min(pcm.length, tasa * 2 * 10)), tmp = ruta('verificar-arranque.mp3');
+    const diez = pcm.subarray(0, Math.min(pcm.length, tasa * 2 * (completa ? 120 : 10))), tmp = ruta('verificar-arranque.mp3');
     aMp3({ pcm: diez, tasa }, tmp);
     const b64 = readFileSync(tmp).toString('base64'); rmSync(tmp);
     const { models = [] } = await pedir(`${API}/models?pageSize=1000`);
@@ -193,8 +206,10 @@ export async function verificarArranque({ pcm, tasa }, texto) {
         if (!escuchado) continue;
         const dicho = normal(escuchado), guion = normal(texto).slice(0, 3).join(' ');
         // el guion tiene que empezar en las primeras 3 palabras que se oyen (deja pasar un "eh" o una muletilla)
-        const ok = [0, 1, 2].some(i => dicho.slice(i, i + 3).join(' ') === guion);
-        return { ok, escuchado };
+        const arranca = [0, 1, 2].some(i => dicho.slice(i, i + 3).join(' ') === guion);
+        if (!completa) return { ok: arranca, escuchado };
+        const rep = hayRepeticion(escuchado, texto);
+        return { ok: arranca && !rep.repetido, escuchado, motivo: !arranca ? 'estilo' : rep.repetido ? 'repetido' : '', frase: rep.frase };
       } catch { /* sin cuota con este modelo: se prueba el siguiente */ }
     }
   } catch { /* sin clave o sin red */ }
@@ -226,11 +241,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     let audio;
     for (let intento = 1; intento <= 4; intento++) {
       audio = sacarRuidoFinal(await generar(modelo, texto, voz, reel.estiloVoz ?? ESTILO));
-      const v = await verificarArranque(audio, texto);
-      if (v.ok === null) { console.log('aviso: no se pudo verificar el arranque de la voz; escuchala con escuchar.mjs'); break; }
-      if (v.ok) { if (intento > 1) console.log(`el arranque salió bien en el intento ${intento}`); break; }
-      console.log(`intento ${intento}: Gemini leyó el estilo en voz alta ("${v.escuchado.slice(0, 60)}…"); se genera de nuevo`);
-      if (intento === 4) { console.error('✗ la voz arranca con el estilo leído en voz alta después de 4 intentos: no se guarda'); process.exit(1); }
+      const v = await verificarArranque(audio, texto, { completa: true });
+      if (v.ok === null) { console.log('aviso: no se pudo verificar la voz; escuchala con escuchar.mjs'); break; }
+      if (v.ok) { if (intento > 1) console.log(`la voz salió bien en el intento ${intento}`); break; }
+      const que = v.motivo === 'repetido' ? `Gemini repitió una frase ("${v.frase}…")` : `Gemini leyó el estilo en voz alta ("${v.escuchado.slice(0, 60)}…")`;
+      console.log(`intento ${intento}: ${que}; se genera de nuevo`);
+      if (intento === 4) { console.error(`✗ la voz salió mal (${v.motivo}) después de 4 intentos: no se guarda`); process.exit(1); }
     }
     if (audio.cortado) console.log(`ruido final quitado: ${audio.cortado.toFixed(2)} s`);
     aMp3(audio, dir + 'voz.mp3');

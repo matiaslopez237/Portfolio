@@ -1,7 +1,7 @@
 // Golpe de ruido pegado al final de la voz de Gemini (R9, 2026-12-20): se corta; una voz normal no se toca.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { quitarGolpeFinal, sacarRuidoFinal, verificarArranque } from '../brand/instagram/reels/voz-gemini.mjs';
+import { quitarGolpeFinal, sacarRuidoFinal, verificarArranque, hayRepeticion } from '../brand/instagram/reels/voz-gemini.mjs';
 
 const TASA = 24000;
 // segundos de "voz" (seno modulado) con la amplitud dada
@@ -40,4 +40,27 @@ test('verificarArranque no rompe si no hay clave: devuelve "no se pudo verificar
   const antes = process.env.GEMINI_API_KEY; process.env.GEMINI_API_KEY = '';
   try { const r = await verificarArranque({ pcm: voz(1), tasa: TASA }, 'Casi la mitad de la gente'); assert.equal(r.ok, null); }
   finally { process.env.GEMINI_API_KEY = antes; }
+});
+
+// R18 (2026-12-23): Gemini repitió la frase de la persiana y el reel salió con el audio duplicado.
+const GUION = 'Para esa persona, tu negocio tiene la persiana baja. Una página web la deja levantada las 24 horas. Que te encuentren.';
+
+test('hayRepeticion: una voz que dice cada frase una vez está bien', () => {
+  assert.equal(hayRepeticion(GUION, GUION).repetido, false);
+});
+
+test('hayRepeticion: detecta una frase dicha dos veces (el caso del R18)', () => {
+  const dicho = 'Para esa persona, tu negocio tiene la persiana baja. Una página web la deja levantada las 24 horas. Para esa persona, tu negocio tiene la persiana baja. Una página web la deja levantada las 24 horas. Que te encuentren.';
+  const r = hayRepeticion(dicho, GUION);
+  assert.equal(r.repetido, true);
+  assert.match(r.frase, /persona/);
+});
+
+test('hayRepeticion: una frase que el guion ya repite a propósito no cuenta como error', () => {
+  const guion = 'No te quedes afuera. No te quedes afuera. Escribime.';
+  assert.equal(hayRepeticion(guion, guion).repetido, false);
+});
+
+test('hayRepeticion: las palabras sueltas repetidas (un "que que") no alcanzan', () => {
+  assert.equal(hayRepeticion('Para esa persona, tu negocio tiene la la persiana baja.', GUION).repetido, false);
 });

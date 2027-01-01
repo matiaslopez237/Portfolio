@@ -1,0 +1,312 @@
+[
+ {
+  "texto": "Es",
+  "inicio": 0,
+  "fin": 0.222
+ },
+ {
+  "texto": "de",
+  "inicio": 0.241,
+  "fin": 0.463
+ },
+ {
+  "texto": "noche",
+  "inicio": 0.483,
+  "fin": 0.895
+ },
+ {
+  "texto": "y",
+  "inicio": 0.931,
+  "fin": 1.089
+ },
+ {
+  "texto": "alguien",
+  "inicio": 1.103,
+  "fin": 1.642
+ },
+ {
+  "texto": "busca",
+  "inicio": 1.689,
+  "fin": 2.101
+ },
+ {
+  "texto": "tu",
+  "inicio": 2.137,
+  "fin": 2.359
+ },
+ {
+  "texto": "negocio",
+  "inicio": 2.379,
+  "fin": 2.918
+ },
+ {
+  "texto": "en",
+  "inicio": 2.965,
+  "fin": 3.187
+ },
+ {
+  "texto": "el",
+  "inicio": 3.206,
+  "fin": 3.428
+ },
+ {
+  "texto": "celular",
+  "inicio": 3.447,
+  "fin": 3.986
+ },
+ {
+  "texto": "Escribe",
+  "inicio": 4.133,
+  "fin": 4.655
+ },
+ {
+  "texto": "espera",
+  "inicio": 4.7,
+  "fin": 5.16
+ },
+ {
+  "texto": "y",
+  "inicio": 5.2,
+  "fin": 5.353
+ },
+ {
+  "texto": "no",
+  "inicio": 5.367,
+  "fin": 5.581
+ },
+ {
+  "texto": "aparece",
+  "inicio": 5.6,
+  "fin": 6.121
+ },
+ {
+  "texto": "nada",
+  "inicio": 6.167,
+  "fin": 6.504
+ },
+ {
+  "texto": "Prueba",
+  "inicio": 7.367,
+  "fin": 7.603
+ },
+ {
+  "texto": "con",
+  "inicio": 7.624,
+  "fin": 7.766
+ },
+ {
+  "texto": "otro",
+  "inicio": 7.778,
+  "fin": 7.952
+ },
+ {
+  "texto": "Y",
+  "inicio": 8.533,
+  "fin": 8.67
+ },
+ {
+  "texto": "vos",
+  "inicio": 8.681,
+  "fin": 8.927
+ },
+ {
+  "texto": "ni",
+  "inicio": 8.948,
+  "fin": 9.139
+ },
+ {
+  "texto": "te",
+  "inicio": 9.156,
+  "fin": 9.346
+ },
+ {
+  "texto": "enterás",
+  "inicio": 9.363,
+  "fin": 9.826
+ },
+ {
+  "texto": "Mientras",
+  "inicio": 10.533,
+  "fin": 10.835
+ },
+ {
+  "texto": "tanto",
+  "inicio": 10.862,
+  "fin": 11.068
+ },
+ {
+  "texto": "vos",
+  "inicio": 11.086,
+  "fin": 11.229
+ },
+ {
+  "texto": "estás",
+  "inicio": 11.242,
+  "fin": 11.448
+ },
+ {
+  "texto": "atendiendo",
+  "inicio": 11.466,
+  "fin": 11.832
+ },
+ {
+  "texto": "a",
+  "inicio": 11.863,
+  "fin": 11.943
+ },
+ {
+  "texto": "otro",
+  "inicio": 11.95,
+  "fin": 12.124
+ },
+ {
+  "texto": "cliente",
+  "inicio": 12.14,
+  "fin": 12.41
+ },
+ {
+  "texto": "Para",
+  "inicio": 13.3,
+  "fin": 13.555
+ },
+ {
+  "texto": "esa",
+  "inicio": 13.577,
+  "fin": 13.786
+ },
+ {
+  "texto": "persona",
+  "inicio": 13.805,
+  "fin": 14.199
+ },
+ {
+  "texto": "tu",
+  "inicio": 14.233,
+  "fin": 14.396
+ },
+ {
+  "texto": "negocio",
+  "inicio": 14.41,
+  "fin": 14.804
+ },
+ {
+  "texto": "tiene",
+  "inicio": 14.839,
+  "fin": 15.14
+ },
+ {
+  "texto": "la",
+  "inicio": 15.167,
+  "fin": 15.329
+ },
+ {
+  "texto": "persiana",
+  "inicio": 15.343,
+  "fin": 15.784
+ },
+ {
+  "texto": "baja",
+  "inicio": 15.823,
+  "fin": 16.078
+ },
+ {
+  "texto": "Una",
+  "inicio": 17.1,
+  "fin": 17.422
+ },
+ {
+  "texto": "página",
+  "inicio": 17.45,
+  "fin": 17.988
+ },
+ {
+  "texto": "web",
+  "inicio": 18.035,
+  "fin": 18.357
+ },
+ {
+  "texto": "la",
+  "inicio": 18.385,
+  "fin": 18.636
+ },
+ {
+  "texto": "deja",
+  "inicio": 18.658,
+  "fin": 19.052
+ },
+ {
+  "texto": "levantada",
+  "inicio": 19.086,
+  "fin": 19.839
+ },
+ {
+  "texto": "las",
+  "inicio": 19.904,
+  "fin": 20.226
+ },
+ {
+  "texto": "24",
+  "inicio": 20.254,
+  "fin": 20.505
+ },
+ {
+  "texto": "horas",
+  "inicio": 20.527,
+  "fin": 20.993
+ },
+ {
+  "texto": "Que",
+  "inicio": 21.767,
+  "fin": 21.937
+ },
+ {
+  "texto": "te",
+  "inicio": 21.951,
+  "fin": 22.083
+ },
+ {
+  "texto": "encuentren",
+  "inicio": 22.095,
+  "fin": 22.529
+ },
+ {
+  "texto": "En",
+  "inicio": 22.667,
+  "fin": 22.904
+ },
+ {
+  "texto": "Hefesto",
+  "inicio": 22.924,
+  "fin": 23.5
+ },
+ {
+  "texto": "Webs",
+  "inicio": 23.55,
+  "fin": 23.922
+ },
+ {
+  "texto": "forjamos",
+  "inicio": 23.955,
+  "fin": 24.598
+ },
+ {
+  "texto": "tu",
+  "inicio": 24.654,
+  "fin": 24.891
+ },
+ {
+  "texto": "página",
+  "inicio": 24.912,
+  "fin": 25.42
+ },
+ {
+  "texto": "a",
+  "inicio": 25.464,
+  "fin": 25.633
+ },
+ {
+  "texto": "medida",
+  "inicio": 25.648,
+  "fin": 26.156
+ }
+]

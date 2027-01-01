@@ -162,8 +162,12 @@ Historia → Spec → Criterio → Cómo se verifica → Estado. Generada con la
 | HU-20 | CA-20.7 | Checklist (firma Matias) | ✓ firmado 2026-12-17 | Search Console |
 | HU-20 | CA-20.8 | Checklist (firma Matias) | ✓ firmado 2026-12-17 | Inspección de URL |
 | HU-20 | CA-20.9 | Checklist (firma Matias) | pendiente | Búsqueda "Hefesto Webs" |
+| HU-21 | CA-21.2 | Chequeo `scripts/check.mjs` + tests (node) `test/tension.test.mjs` | ✓ solo formato E | `R18` › `subtitulos.json` › `tension` (los reels A, B, C y D nuevos todavía no existen) |
+| HU-21 | CA-21.1, CA-21.3, CA-21.4 | Chequeo `scripts/check.mjs` | pendiente | falta armar `seguimiento.md` y los reels R12 a R17 |
+| HU-21 | CA-21.5, CA-21.6, CA-21.7 | Checklist (firma Matias) | pendiente | — |
 
 ## Huecos
+- HU-21: el R18 (formato E) está armado y sin programar; la plantilla (`tension.html`) y los efectos de sonido (`sfx.mjs`) se escribieron antes que sus tests (`test/tension.test.mjs`), sin commits [RED] → [GREEN]. Faltan `seguimiento.md`, los chequeos CA-21.1, CA-21.3 y CA-21.4 y los reels R12 a R17. HU-15 (RN-15.4) dice "sin música" y deja fuera los efectos de sonido: el formato E los usa (sintetizados, sin música), con el OK de Matias a esta spec.
 - HU-20: falta CA-20.9 (que Google muestre la página al buscar "Hefesto Webs"; puede tardar días o semanas). Commits [RED] 54fb032 → [GREEN] 48a8cf5, publicada el 2026-12-16. Search Console quedó verificado y con el sitemap en "Correcto" el 2026-12-17.
 - HU-19: falta firmar CA-19.6. Commits [RED] 992863a → [GREEN] (este). Sin programar.
 - HU-17: faltan las firmas de CA-17.6 y CA-17.7. El R4 cambió a 3 errores nuevos (el original repetía el R1 y el C2). Commits [RED] 56b0558 → [GREEN] (este). Los reels no están programados: las filas "Reel por hacer" pasan a "Reel" con el OK de Matias.

@@ -899,6 +899,24 @@ const chequeos = [
       return true;
     },
   },
+  {
+    ca: 'CA-21.2', desc: 'Reels formato E (tensión y giro): el texto de la primera línea ya está en pantalla en el cuadro 0, se mueve antes de 1 s y cierra con el CTA fijo',
+    run: () => {
+      const e = JSON.parse(leer('brand/instagram/reels/guiones.json')).reels.filter(r => r.formato === 'tension'), malos = [];
+      if (!e.length) throw new Error('no hay ningún reel formato E ("formato": "tension")');
+      for (const r of e) {
+        let s; try { s = JSON.parse(leer(`brand/instagram/reels/${r.id}/subtitulos.json`)); } catch { malos.push(`${r.id}: falta subtitulos.json (correr render.mjs ${r.id})`); continue; }
+        if (!(s.tension?.textoCuadro0 > 0.5) || s.chunks?.[0]?.ini !== 0) malos.push(`${r.id}: el texto no está en el cuadro 0`);
+        if (!s.tension?.movimiento) malos.push(`${r.id}: no se mueve nada antes de 1 s`);
+        if (!(s.tension?.giroGolpe > 0)) malos.push(`${r.id}: no tiene el giro de la persiana`);
+        if (!(s.total - s.cierre >= 3)) malos.push(`${r.id}: el cierre dura menos de 3 s`);
+        if (s.total < 15 || s.total > 20) malos.push(`${r.id}: dura ${s.total.toFixed(1)} s (el formato E es de 15 a 20 s)`);
+        if (!/hefesto/i.test(r.lineas.at(-1).texto) || r.lineas.at(-1).escena?.tipo !== 'cierre') malos.push(`${r.id}: el cierre no nombra a Hefesto Webs`);
+      }
+      if (malos.length) throw new Error(malos.join('; '));
+      return true;
+    },
+  },
 ];
 
 // Reels v5 con martillazo al logo (una línea con "accion": "martillo" que dice "Hefesto"): revisa su logo.json

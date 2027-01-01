@@ -493,3 +493,13 @@ Fuente: Marc Randolph, cofundador de Netflix, en su libro "That Will Never Work"
 
 #paginaweb #emprendedores #negocioslocales #netflix
 ```
+
+## Reel R18 · Tensión y giro: la persiana baja
+
+```texto
+Página web y negocios: si alguien te busca de noche y no aparece nada, para esa persona tu negocio tiene la persiana baja.
+
+Una página web la deja levantada las 24 horas. En Hefesto Webs forjamos tu página a medida. Escribime por mensaje acá, en Instagram: la consulta es sin costo. Mandáselo a alguien que tenga un negocio.
+
+#paginaweb #emprendedores #negocioslocales #cipolletti
+```
