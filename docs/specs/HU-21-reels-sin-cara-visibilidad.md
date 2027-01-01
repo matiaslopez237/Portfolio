@@ -51,6 +51,8 @@ El R5 (antes y después de Quiropraxia Cipolletti, 27/12) ya estaba en el calend
 - **RN-21.9 (perfil):** Matias, a mano en la app, revisa el nombre del perfil (palabra clave), la bio, las publicaciones fijadas y los destacados. Claude no toca la cuenta (CLAUDE.md, regla 5).
 
 - **RN-21.10 (formato E):** la escena y la metáfora son propias: no se copian escenas de otros reels (referencias vistas el 2026-12-22: una agencia con un enchufe y un video de un huevo). Nada se ofrece gratis ni con descuento. Si el cierre menciona la consulta, dice que es **sin cargo**, como definió Matias. Sigue RN-21.1 a RN-21.3 (sin cara, arranque con texto en el cuadro 0, cierre con CTA fijo).
+- **RN-21.11 (cierre por Instagram, prueba del R18):** a pedido de Matias (2026-12-24), el R18 cierra con "Escribime por mensaje acá" y @hefestowebs, **sin** el número de WhatsApp, y sigue diciendo que la consulta es sin costo. Es la única excepción a RN-21.3 y se mide como una variable más (RN-21.6): los demás reels siguen con WhatsApp, y la bio y el sitio no cambian. Matias anota a mano cuántos mensajes llegan por cada canal; Buzzfy no lo mide. En el guion se pide con `"cierre": "instagram"`. Se decide si se extiende en la revisión del 19/01.
+- **RN-21.12 (reel de prueba):** el R18 se publica como Trial Reel (solo lo ven personas que no siguen la cuenta), en modo manual: Matias decide en la app si lo comparte con sus seguidores. Lo publica Matias a mano (CLAUDE.md, regla 5).
 
 ## Fuera de alcance
 - Grabarse en cámara.
@@ -90,3 +92,4 @@ El R5 (antes y después de Quiropraxia Cipolletti, 27/12) ya estaba en el calend
 - 2026-12-20: creada. Pedido de Matias: aumentar al máximo la visibilidad y los seguidores, sin grabarse. Se revisaron las estadísticas con Buzzfy y se investigaron formatos sin cara.
 - 2026-12-20: aprobada por Matias. Las 4 preguntas abiertas quedan sin respuesta: se usan 2 reels por semana, sin meta numérica de abandono (se mide contra la línea base) y los clientes se consultan al armar cada caso C.
 - 2026-12-22: se suma el formato E "Tensión y giro" (R18, viernes 8/01) a pedido de Matias, a partir de dos reels de referencia. Matias aclara que no ofrece nada gratis y que la consulta es sin cargo (RN-21.10). CA-21.1 pasa de 8 a 9 reels.
+- 2026-12-24: Matias aprueba el R18 y pide probar el cierre por Instagram (RN-21.11) y publicarlo como reel de prueba (RN-21.12).

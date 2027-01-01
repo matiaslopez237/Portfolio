@@ -68,7 +68,7 @@
     <rect x="262" y="196" width="96" height="178" rx="8" fill="#3c4957"/><circle cx="342" cy="288" r="5" fill="#ff7a1a"/>
     <g clip-path="url(#hueco)"><g id="persianaG"><rect x="30" y="178" width="340" height="206" fill="url(#lamas)"/><rect x="30" y="372" width="340" height="12" rx="4" fill="#6f7c89"/><rect x="190" y="352" width="20" height="8" rx="3" fill="#2f3a45"/></g></g>
   </svg></div>
-  <div class="capa" id="cierre"><img src="../recursos/logo-3d.webp" alt="" /><h2 class="cond">Escribime por <em>WhatsApp</em></h2><p class="num cond">260 466-1138</p><p class="usr">@hefestowebs</p><p class="nota">La consulta es sin costo.</p></div>
+  <div class="capa" id="cierre"><img src="../recursos/logo-3d.webp" alt="" /><h2 class="cond" id="cierreTitulo">Escribime por <em>WhatsApp</em></h2><p class="num cond" id="cierreNum">260 466-1138</p><p class="usr" id="cierreUsr">@hefestowebs</p><p class="nota">La consulta es sin costo.</p></div>
 </div>
 <script src="sabias.js"></script>
 <script src="tension.js"></script>
@@ -111,6 +111,12 @@ window.armar = async (datos) => {
   chunks.forEach((c, i) => { c.fin = chunks[i + 1]?.ini ?? Math.max(c.palabras.at(-1).fin + 0.4, c.ini + 1.501); });
   cierreIni = plan.find(p => p.escena?.tipo === 'cierre').desde;
   total = Math.max(palabras.at(-1).fin + VOZ + (datos.reel.cola ?? 0.6), chunks.at(-1).fin, cierreIni + CTA_MIN);
+  // RN-21.11: con "cierre": "instagram" el pedido es escribir por mensaje acá, sin número de WhatsApp
+  if (datos.reel.cierre === 'instagram') {
+    $('cierreTitulo').innerHTML = 'Escribime por <em>mensaje</em> acá';
+    $('cierreNum').textContent = '@hefestowebs'; $('cierreNum').style.fontSize = '104px'; $('cierreTitulo').style.fontSize = '84px';
+    $('cierreUsr').style.display = 'none';
+  }
   fx = T.efectos(plan);
   await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
   await document.fonts.ready;

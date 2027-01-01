@@ -520,6 +520,7 @@
    "velocidad": 1.5,
    "inicioVoz": 0.3,
    "cola": 1,
+   "cierre": "instagram",
    "lineas": [
     {
      "texto": "Es de noche y alguien busca tu negocio en el celular.",
